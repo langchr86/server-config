@@ -2,7 +2,7 @@
 services:
   adguard:
     container_name: "adguard"
-    image: adguard/adguardhome:v0.107.72
+    image: adguard/adguardhome:v1.0.1
     environment:
       - PUID={{ uid }}
       - PGID={{ gid }}
