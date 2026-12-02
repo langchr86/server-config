@@ -21,8 +21,12 @@ DNS
 
 The DHCP server used on the router is also responsible to distribute the local DNS address.
 
-We need to specify our own DNS server as the primary and something else
-(e.g. cloudflare, see: https://adguard-dns.io/kb/general/dns-providers/) as a fallback.
+We need to specify our own DNS server as the primary and something else as fallback, e.g.:
+
+* [cloudflare.com](https://www.cloudflare.com/learning/dns/what-is-1.1.1.1/)
+* [quad9,net](https://quad9.net/de/service/service-addresses-and-features/)
+* [dnsforge.de](https://dnsforge.de/#dnsdaten)
+* or see: https://adguard-dns.io/kb/general/dns-providers/
 
 Either you can directly configure the two distributed DNS in the DHCP setup
 or you define the router itself as DNS server in the DHCP setup and configure the routers DNS servers.
