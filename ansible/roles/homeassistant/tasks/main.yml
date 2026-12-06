@@ -62,7 +62,7 @@
   vars:
     service_name: "homeassistant"
     auto_restart_if_failing: true
-    force_restart: "{{ core_config.changed or packages.changed or hacs.changed }}"
+    force_restart: "{{ core_config.changed or packages.changed }}"
     auto_update: true
     service_dependencies:
       - mosquitto.service
