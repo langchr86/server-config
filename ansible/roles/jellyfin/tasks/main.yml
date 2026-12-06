@@ -6,17 +6,14 @@
     name: fs.inotify.max_user_watches
     value: "524288"
 
-- name: Create folders
+- name: Create config folder
   become: true
   ansible.builtin.file:
-    path: "{{ item }}"
+    path: "{{ jf_config_folder }}"
     state: directory
     owner: "{{ jf_user }}"
     group: "{{ jf_group }}"
     mode: "u+rw"
-    recurse: true
-  with_items:
-    - "{{ jf_config_folder }}"
 
 - ansible.builtin.import_tasks: tasks/evaluate_uid.yml
   vars:
