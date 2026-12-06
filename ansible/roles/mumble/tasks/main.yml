@@ -37,11 +37,12 @@
     mode: "u+rw"
   register: config
 
-- name: "Create docker compose service. Run 'docker exec -it mumble supw <new_password>' to change the super user password"
+- name: "Create docker compose service. Run 'docker exec -it mumble supw <new_password>' to change the super user password."
   ansible.builtin.include_role:
     name: docker-compose-service
   vars:
     service_name: "{{ mb_service_name }}"
     force_restart: "{{ config.changed }}"
+    service_enabled: false
     auto_update: true
     periodic_restart: true

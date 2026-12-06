@@ -42,6 +42,7 @@
     name: "{{ service_name }}"
     state: started
   register: start
+  when: service_enabled
 
 - name: "Restart service: {{ service_name }}"
   become: true
