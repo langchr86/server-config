@@ -6,8 +6,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - {{ actual_data_folder }}:/data
-    ports:
-      - 5006:5006
     healthcheck:
       test: ['CMD-SHELL', 'node src/scripts/health-check.js']
       interval: 60s

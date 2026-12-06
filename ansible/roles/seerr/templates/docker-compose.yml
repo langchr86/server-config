@@ -10,8 +10,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - {{ js_config_folder }}:/app/config
-    ports:
-      - 5055:5055
     networks:
       - caddy_net
 

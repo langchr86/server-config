@@ -14,8 +14,6 @@ services:
       VIKUNJA_DATABASE_PASSWORD: {{ passwords.vikunja_db_password }}
       VIKUNJA_DATABASE_TYPE: postgres
       VIKUNJA_DATABASE_DATABASE: vikunja
-    ports:
-      - 3456:3456
     volumes:
       - {{ vikunja_files_folder }}:/app/vikunja/files
     networks:
