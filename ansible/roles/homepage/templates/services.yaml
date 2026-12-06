@@ -8,7 +8,7 @@
         widget:
           type: jellyfin
           version: 2
-          url: http://{{ ip_address_main }}:8096
+          url: http://jellyfin:8096
           key: {{ '{{' }}HOMEPAGE_VAR_JELLYFIN_API_KEY{{ '}}' }}
           enableBlocks: true
           enableNowPlaying: false
@@ -35,7 +35,7 @@
         container: adguard
         widget:
           type: adguard
-          url: http://{{ ip_address_main }}:3000/
+          url: http://adguard:3000/
           username: {{ '{{' }}HOMEPAGE_VAR_ADGUARD_USER{{ '}}' }}
           password: {{ '{{' }}HOMEPAGE_VAR_ADGUARD_PASSWORD{{ '}}' }}
     - Caddy:

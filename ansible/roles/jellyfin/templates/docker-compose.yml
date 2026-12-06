@@ -20,8 +20,10 @@ services:
     devices:
       - /dev/dri:/dev/dri
     networks:
+      - homepage_net
       - caddy_jellyfin_net
 
 networks:
+  homepage_net:
   caddy_jellyfin_net:
     external: true
