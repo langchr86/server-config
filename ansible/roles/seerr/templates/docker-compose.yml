@@ -13,8 +13,7 @@ services:
     ports:
       - 5055:5055
     networks:
-      - caddy_jellyfin_net
+      - caddy_net
 
 networks:
-  caddy_jellyfin_net:
-    external: true
+  caddy_net:

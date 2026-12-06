@@ -66,4 +66,3 @@
     auto_update: true
     service_dependencies:
       - mosquitto.service
-      - caddy.service

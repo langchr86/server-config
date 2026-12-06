@@ -188,7 +188,6 @@
         myjd_password: "{{ passwords.myjd }}"
         jdownloader_download_folder: "/share-common/downloads/jdownloader"
 
-    - role: caddy
     - role: web_examples
     - role: wiki
     - role: mumble
@@ -205,3 +204,5 @@
       vars:
         homepage_adguard_user: "{{ main_user }}"
         homepage_adguard_password: "{{ main_password }}"
+
+    - role: caddy

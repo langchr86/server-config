@@ -16,17 +16,26 @@ services:
       - /share/web/tools:/srv/tools
       - /share/web/wiki:/srv/wiki
     networks:
-      - actual_net
-      - bitwarden_net
-      - homepage_net
-      - homeassistant_net
-      - jellyfin_net
-      - vikunja_net
+      - actual_caddy_net
+      - bitwarden_caddy_net
+      - homeassistant_caddy_net
+      - homepage_caddy_net
+      - jellyfin_caddy_net
+      - seerr_caddy_net
+      - vikunja_caddy_net
 
 networks:
-  actual_net:
-  bitwarden_net:
-  homepage_net:
-  homeassistant_net:
-  jellyfin_net:
-  vikunja_net:
+  actual_caddy_net:
+    external: true
+  bitwarden_caddy_net:
+    external: true
+  homeassistant_caddy_net:
+    external: true
+  homepage_caddy_net:
+    external: true
+  jellyfin_caddy_net:
+    external: true
+  seerr_caddy_net:
+    external: true
+  vikunja_caddy_net:
+    external: true

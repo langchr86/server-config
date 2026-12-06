@@ -12,7 +12,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
       - adguard_homepage_net
-      - caddy_homepage_net
+      - caddy_net
       - jellyfin_homepage_net
     environment:
       - HOMEPAGE_ALLOWED_HOSTS=dashboard.{{ domain }},dashboard.{{ domain2 }}
@@ -20,7 +20,6 @@ services:
 networks:
   adguard_homepage_net:
     external: true
-  caddy_homepage_net:
-    external: true
+  caddy_net:
   jellyfin_homepage_net:
     external: true

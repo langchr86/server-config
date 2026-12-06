@@ -5,8 +5,6 @@
   vars:
     service_name: "{{ bw_service_name }}"
     auto_restart_if_failing: true
-    service_dependencies:
-      - caddy.service
 
 - name: "Create data backup folder: {{ bw_backup_folder }}"
   become: true

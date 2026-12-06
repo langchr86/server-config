@@ -19,8 +19,8 @@ services:
     volumes:
       - {{ vikunja_files_folder }}:/app/vikunja/files
     networks:
+      - caddy_net
       - vikunja_internal
-      - caddy_vikunja_net
     restart: unless-stopped
     depends_on:
       vikunja-db:
@@ -44,6 +44,5 @@ services:
       start_period: 30s
 
 networks:
+  caddy_net:
   vikunja_internal:
-  caddy_vikunja_net:
-    external: true

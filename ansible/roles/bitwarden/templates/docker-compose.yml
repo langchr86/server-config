@@ -8,14 +8,13 @@ services:
       - ADMIN_TOKEN='$argon2id$v=19$m=65540,t=3,p=4$EXqCqPnRrVAYG+Z4umgSolMWTF4bMWJqmY1rXMRaopo$Nx9LHN+JDZudYSciOkZ/hW2N82APYkS0WREiTs7cntI'
     volumes:
       - data:/data
-    networks:
-      - caddy_bitwarden_net
     ports:
       - 8088:80
+    networks:
+      - caddy_net
 
 volumes:
   data:
 
 networks:
-  caddy_bitwarden_net:
-    external: true
+  caddy_net:
