@@ -1,8 +1,0 @@
----
-
-transmission_user: "{{ ansible_facts.env.USER }}"
-transmission_group: "users"
-transmission_service_name: "transmission"
-transmission_config_folder: "/config/{{ transmission_service_name }}"
-transmission_download_folder: "/share/downloads/transmission"
-transmission_watch_folder: "/share/downloads/transmission-watch"

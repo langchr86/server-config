@@ -105,7 +105,6 @@
               - { name: "seerr", src: "/config/seerr", systemctl_pause: true }
               - { name: "lyrion", src: "/config/lyrion", opts: '--exclude="config/cache"' }
               - { name: "mumble", src: "/config/mumble", systemctl_pause: true }
-              - { name: "transmission", src: "/config/transmission" }
               - { name: "vikunja", src: "/config/vikunja", systemctl_pause: true }
 
     - role: rsync
@@ -179,10 +178,6 @@
         adguard_user: "{{ main_user }}"
         adguard_password: "{{ main_password }}"
 
-    - role: transmission
-      vars:
-        transmission_download_folder: "/share-common/downloads/transmission"
-        transmission_watch_folder: "/share-common/downloads/transmission-watch"
     - role: jdownloader
       vars:
         myjd_password: "{{ passwords.myjd }}"

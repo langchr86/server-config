@@ -55,11 +55,6 @@
         href: https://my.jdownloader.org
         server: local-docker
         container: jdownloader
-    - Transmission:
-        icon: si-transmission-#eeeeee
-        href: http://{{ ip_address_main }}:9091/
-        server: local-docker
-        container: transmission
 
 - Admin:
     - Bitwarden:

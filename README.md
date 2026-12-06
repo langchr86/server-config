@@ -39,7 +39,6 @@ The following services are available:
   and [QtdSync](http://qtdtools.doering-thomas.de/)
 * disk monitoring: [smartctl](https://www.smartmontools.org/)
 * download manager: [jdownloader](https://jdownloader.org/)
-* torrent manager: [transmission](https://transmissionbt.com/)
 * domain management: [cloudflare](https://cloudflare.com/)
 * dyn-dns updater: [ddclient](https://github.com/ddclient/ddclient)
 * static web-server and reverse-proxy: [caddy2](https://caddyserver.com/)
