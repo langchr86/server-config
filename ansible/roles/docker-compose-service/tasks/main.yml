@@ -58,3 +58,12 @@
     sd_timer_command: "/usr/bin/bash -c \"/bin/systemctl reload {{ service_name }} && /bin/systemctl try-restart {{ service_name }}\""
     sd_timer_OnCalendar: "Mon *-*-* 04:00:00"
   when: auto_update
+
+- name: "Install periodic restart timer task for {{ service_name }}. This will do nothing if the service is not running."
+  ansible.builtin.include_role:
+    name: systemd-timer
+  vars:
+    sd_timer_name: "{{ service_name }}_periodic_restart"
+    sd_timer_command: "/bin/systemctl try-restart {{ service_name }}"
+    sd_timer_OnCalendar: "Mon *-*-* 04:00:00"
+  when: periodic_restart and not auto_update

@@ -8,6 +8,7 @@ service_enabled: true
 force_restart: false
 auto_restart_if_failing: false
 auto_update: false
+periodic_restart: false
 
 # usually not needed to change
 systemd_folder: "/etc/systemd/system"

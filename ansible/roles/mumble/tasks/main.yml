@@ -44,11 +44,4 @@
     service_name: "{{ mb_service_name }}"
     force_restart: "{{ config.changed }}"
     auto_update: true
-
-- name: "Install periodic restart timer task for {{ mb_service_name }}"
-  ansible.builtin.include_role:
-    name: systemd-timer
-  vars:
-    sd_timer_name: "{{ mb_service_name }}_periodic_restart"
-    sd_timer_command: "/bin/systemctl try-restart {{ mb_service_name }}"
-    sd_timer_OnCalendar: "Mon *-*-* 04:00:00"
+    periodic_restart: true
