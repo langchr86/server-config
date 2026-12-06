@@ -8,6 +8,7 @@
     - ansible.builtin.set_fact:
         main_user: "clang"
         main_password: "{{ passwords.clang }}"
+      no_log: true
 
     - ansible.builtin.import_tasks: tasks/ubuntu_apt.yml
     - ansible.builtin.import_tasks: tasks/basic_setup.yml
