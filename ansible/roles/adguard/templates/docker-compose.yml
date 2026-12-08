@@ -15,7 +15,8 @@ services:
       - 53:53/udp
       - 3000:3000/tcp
     networks:
-      - homepage_net
+      - adguard_homepage_net
 
 networks:
-  homepage_net:
+  adguard_homepage_net:
+    external: true

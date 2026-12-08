@@ -11,10 +11,11 @@ services:
     ports:
       - 8088:80
     networks:
-      - caddy_net
+      - bitwarden_caddy_net
 
 volumes:
   data:
 
 networks:
-  caddy_net:
+  bitwarden_caddy_net:
+    external: true

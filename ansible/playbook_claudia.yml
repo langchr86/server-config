@@ -114,4 +114,5 @@
           - path: '/dev/sdb'
 
     - role: dockerio
+    - role: docker-networks
     - role: jellyfin

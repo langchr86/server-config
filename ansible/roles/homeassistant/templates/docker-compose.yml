@@ -13,10 +13,11 @@ services:
       - TZ="{{ timezone }}"
       - SETUP_PORT=8123
     networks:
-      - caddy_net
+      - homeassistant_caddy_net
       - mosquitto_homeassistant_net
 
 networks:
-  caddy_net:
+  homeassistant_caddy_net:
+    external: true
   mosquitto_homeassistant_net:
     external: true

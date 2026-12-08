@@ -4,6 +4,7 @@
     name: docker-compose-service
   vars:
     service_name: "{{ bw_service_name }}"
+    service_dependencies: [docker-networks.service]
     auto_restart_if_failing: true
 
 - name: "Create data backup folder: {{ bw_backup_folder }}"

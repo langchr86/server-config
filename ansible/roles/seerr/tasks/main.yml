@@ -24,5 +24,6 @@
     name: docker-compose-service
   vars:
     service_name: "{{ js_service_name }}"
+    service_dependencies: [docker-networks.service]
     auto_restart_if_failing: true
     auto_update: true

@@ -40,5 +40,6 @@
     name: docker-compose-service
   vars:
     service_name: "{{ homepage_service_name }}"
+    service_dependencies: [docker-networks.service]
     auto_restart_if_failing: true
     force_restart: "{{ config.changed }}"

@@ -65,4 +65,5 @@
     force_restart: "{{ core_config.changed or packages.changed }}"
     auto_update: true
     service_dependencies:
+      - docker-networks.service
       - mosquitto.service

@@ -1,0 +1,8 @@
+---
+
+service_name: "docker-networks"
+systemd_folder: "/etc/systemd/system"
+service_file_path: "{{ systemd_folder }}/{{ service_name }}.service"
+compose_folder: "/etc/docker-compose"
+compose_service_folder: "{{ compose_folder }}/{{ service_name }}"
+network_script_file_path: "{{ compose_service_folder }}/start-docker-networks.sh"

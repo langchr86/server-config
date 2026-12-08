@@ -4,3 +4,4 @@
     name: docker-compose-service
   vars:
     service_name: "mosquitto"
+    service_dependencies: [docker-networks.service]

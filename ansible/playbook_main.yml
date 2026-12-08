@@ -166,6 +166,7 @@
         disk_monitoring_devices: "{{ all_disks_main }}"
 
     - role: dockerio
+    - role: docker-networks
 
     - role: ddclient
       vars:

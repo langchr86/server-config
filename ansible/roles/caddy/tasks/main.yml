@@ -31,11 +31,4 @@
     service_name: "{{ caddy_service_name }}"
     force_restart: "{{ config.changed }}"
     auto_restart_if_failing: true
-    service_dependencies:
-      - actual.service
-      - bitwarden.service
-      - homeassistant.service
-      - homepage.service
-      - jellyfin.service
-      - seerr.service
-      - vikunja.service
+    service_dependencies: [docker-networks.service]

@@ -1,0 +1,50 @@
+---
+
+- name: "Create docker compose folder: {{ compose_service_folder }}"
+  become: true
+  ansible.builtin.file:
+    path: "{{ compose_service_folder }}"
+    state: directory
+    mode: "u+rw"
+
+- name: "Create script: {{ network_script_file_path }}"
+  become: true
+  ansible.builtin.template:
+    src: "files/start-docker-networks.sh"
+    dest: "{{ network_script_file_path }}"
+    mode: "755"
+  register: script
+
+- name: "Create systemd service file: {{ service_file_path }}"
+  become: true
+  ansible.builtin.template:
+    src: "templates/docker-networks.service"
+    dest: "{{ service_file_path }}"
+    mode: "u+rw"
+  register: service_file
+
+- name: "Reload systemd config files"
+  become: true
+  ansible.builtin.systemd:
+    daemon_reload: true
+  when: service_file.changed
+
+- name: "Set enabled=true for: {{ service_name }}"
+  become: true
+  ansible.builtin.systemd:
+    name: "{{ service_name }}"
+    enabled: true
+
+- name: "Start service: {{ service_name }}"
+  become: true
+  ansible.builtin.systemd:
+    name: "{{ service_name }}"
+    state: started
+  register: start
+
+- name: "Restart service: {{ service_name }}"
+  become: true
+  ansible.builtin.systemd:
+    name: "{{ service_name }}"
+    state: restarted
+  when: not start.changed and (service_file.changed or script.changed)
