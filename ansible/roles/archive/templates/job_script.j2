@@ -14,16 +14,22 @@ printf "************************************************************************
 FILE="{{ archive_job.dest }}/{{ step.name }}.tar.gz"
 
 {% if step.systemctl_pause | default(false) %}
-echo "systemctl stop {{ step.name }}"
-systemctl stop "{{ step.name }}"
+SERVICE_WAS_ACTIVE=0
+if systemctl is-active --quiet "{{ step.name }}"; then
+  echo "systemctl stop {{ step.name }}"
+  systemctl stop "{{ step.name }}"
+  SERVICE_WAS_ACTIVE=1
+fi
 {% endif %}
 
 echo "run archive step: {{ step.src }} into '${FILE}'"
 tar -zcvf "${FILE}" {{ step.opts | default('') }} "{{ step.src }}"
 
 {% if step.systemctl_pause | default(false) %}
-echo "systemctl start {{ step.name }}"
-systemctl start "{{ step.name }}"
+if [ "${SERVICE_WAS_ACTIVE}" -eq 1 ]; then
+  echo "systemctl start {{ step.name }}"
+  systemctl start "{{ step.name }}"
+fi
 {% endif %}
 
 echo "make accessible for 'users' group '${FILE}'"
