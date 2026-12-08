@@ -89,13 +89,13 @@
           - name: "backup-git-{{ hostname_main }}"
             user: "root"
             dest: "/share/backups/{{ hostname_main }}/git/"
-            timer_OnCalendar: "*-*-* 04:20:00"
+            timer_OnCalendar: "*-*-* 03:20:00"
             steps:
               - { name: "git", src: "/git", }
           - name: "backup-config-{{ hostname_main }}"
             user: "root"
             dest: "/share/backups/{{ hostname_main }}/config/"
-            timer_OnCalendar: "*-*-* 04:30:00"
+            timer_OnCalendar: "*-*-* 03:30:00"
             steps:
               - { name: "actual", src: "/config/actual", systemctl_pause: true }
               - { name: "adguard", src: "/config/adguard", systemctl_pause: true }
