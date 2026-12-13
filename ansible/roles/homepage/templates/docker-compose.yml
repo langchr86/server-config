@@ -3,8 +3,6 @@ services:
   homepage:
     container_name: "homepage"
     image: ghcr.io/gethomepage/homepage:v2.8.0
-    ports:
-      - "4000:3000"
     env_file: "{{ homepage_config_folder }}/homepage.env"
     volumes:
       - {{ homepage_config_folder }}:/app/config

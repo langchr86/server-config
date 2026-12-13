@@ -24,7 +24,6 @@ Vagrant.configure("2") do |config|
     main.vm.network "forwarded_port", guest: 3000, host: 3000   # adguard
     main.vm.network "forwarded_port", guest: 3483, host: 3483, protocol: "tcp"   # Lyrion: slimProto
     main.vm.network "forwarded_port", guest: 3483, host: 3483, protocol: "udp"   # Lyrion: slimProto
-    main.vm.network "forwarded_port", guest: 4000, host: 4000   # homepage
     main.vm.network "forwarded_port", guest: 443, host: 443     # caddy
     main.vm.network "forwarded_port", guest: 8123, host: 8123   # homeassistant
     main.vm.network "forwarded_port", guest: 8096, host: 8096   # jellyfin
