@@ -3,6 +3,12 @@
 # Domainname: ssh.langchr86.ch
 # Game mode and type: https://developer.valvesoftware.com/wiki/Counter-Strike_2/Dedicated_Servers
 
+# Attention: resize the LVM to the full size of disk before starting container:
+# sudo su
+# growpart /dev/sda 3
+# pvresize /dev/sda3
+# lvextend -l +100%FREE -r /dev/ubuntu-vg/ubuntu-lv
+
 services:
   cs2server:
     container_name: "cs2server"

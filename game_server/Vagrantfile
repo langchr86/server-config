@@ -3,8 +3,8 @@
 
 Vagrant.configure("2") do |config|
 
-  config.vm.box = "ubuntu/jammy64"
-  config.vm.box_version = "20230608.0.0"
+  config.vm.box = "bento/ubuntu-26.04"
+  config.vm.box_version = "202606.01.0"
 
   config.ssh.forward_agent = true
   config.ssh.forward_x11 = true
@@ -23,7 +23,7 @@ Vagrant.configure("2") do |config|
     games.vm.network "forwarded_port", guest: 27016, host: 27016, protocol: 'udp'   # CS2
     games.vm.network "forwarded_port", guest: 27021, host: 27021, protocol: 'udp'   # CS2
 
-    games.vm.disk :disk, size: "80GB", primary: true
+    games.vm.disk :disk, size: "100GB", primary: true
 
     games.vm.synced_folder "../", "/vagrant"
 
