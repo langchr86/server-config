@@ -5,7 +5,7 @@ server-config
 [![subdomain-check](https://github.com/langchr86/server-config/actions/workflows/subdomain-check.yml/badge.svg)](https://github.com/langchr86/server-config/actions/workflows/subdomain-check.yml)
 
 Configuration of my private server infrastructure.
-Completely managed by ansible and linux containers.
+Completely managed by ansible and containers.
 
 
 
