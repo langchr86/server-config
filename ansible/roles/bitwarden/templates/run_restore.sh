@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
 SCRIPT_DIR="$( cd "$(dirname "$0")" ; pwd -P )"
-cd ${SCRIPT_DIR}
+cd "${SCRIPT_DIR}"
 
 IMAGE_NAME="bitwarden_backup"
 
@@ -10,6 +10,6 @@ function remove_image {
 }
 trap remove_image EXIT
 
-docker build . -t ${IMAGE_NAME}
+docker build --tag "${IMAGE_NAME}" .
 # start container only and execute commands by hand
-docker run --rm -it -v bitwarden_data:/data -v {{ bw_restore_folder }}:/restore ${IMAGE_NAME} /bin/bash
+docker run --rm -it --volume bitwarden_data:/data --volume {{ bw_restore_folder }}:/restore "${IMAGE_NAME}" /bin/bash
