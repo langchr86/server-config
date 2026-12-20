@@ -3,14 +3,12 @@
 - name: Create folders
   become: true
   ansible.builtin.file:
-    path: "{{ item }}"
+    path: "{{ actual_data_folder }}"
     state: directory
     owner: "{{ actual_user }}"
     group: "{{ actual_group }}"
     mode: "ug+rw"
     recurse: true
-  with_items:
-    - "{{ actual_data_folder }}"
 
 - ansible.builtin.include_role:
     name: docker-compose-service

@@ -3,13 +3,11 @@
 - name: Create app config folder
   become: true
   ansible.builtin.file:
-    path: "{{ item }}"
+    path: "{{ mb_app_folder }}"
     state: directory
     owner: "{{ mb_user }}"
     group: "{{ mb_group }}"
     mode: "775"
-  with_items:
-    - "{{ mb_app_folder }}"
 
 - name: Create config subfolders
   become: true

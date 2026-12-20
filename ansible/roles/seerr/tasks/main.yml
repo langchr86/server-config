@@ -3,14 +3,12 @@
 - name: Create folders
   become: true
   ansible.builtin.file:
-    path: "{{ item }}"
+    path: "{{ js_config_folder }}"
     state: directory
     owner: "{{ js_user }}"
     group: "{{ js_group }}"
     mode: "u+rw"
     recurse: true
-  with_items:
-    - "{{ js_config_folder }}"
 
 - ansible.builtin.import_tasks: tasks/evaluate_uid.yml
   vars:
