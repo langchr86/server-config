@@ -57,12 +57,20 @@
     - "packages/wpl17ics.yaml"
   register: packages
 
+- name: Create Mosquitto config file
+  become: true
+  ansible.builtin.template:
+    src: "templates/mosquitto.conf"
+    dest: "{{ ha_config_folder }}/mosquitto.conf"
+    mode: "0644"
+  register: mqtt_config
+
 - ansible.builtin.include_role:
     name: docker-compose-service
   vars:
     service_name: "homeassistant"
     auto_restart_if_failing: true
-    force_restart: "{{ core_config.changed or packages.changed }}"
+    force_restart: "{{ core_config.changed or packages.changed or mqtt_config.changed }}"
     auto_update: true
     service_dependencies:
       - docker-networks.service

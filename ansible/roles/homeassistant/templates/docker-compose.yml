@@ -21,10 +21,19 @@ services:
 
   homeassistant-mqtt:
     container_name: "homeassistant-mqtt"
-    image: eclipse-mosquitto:1.6.15
+    image: eclipse-mosquitto:2
     ports:
       - "1883:1883"
-      - "9001:9001"
+    volumes:
+      - "{{ ha_config_folder }}/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"
+    entrypoint: ["/bin/sh"]
+    command:
+      - "-c"
+      - >-
+        mosquitto_passwd -c -b /mosquitto/config/passwordfile "mqtt" "mqtt" &&
+        chown mosquitto:mosquitto /mosquitto/config/passwordfile &&
+        chmod 0700 /mosquitto/config/passwordfile &&
+        exec mosquitto -c /mosquitto/config/mosquitto.conf
     networks:
       - homeassistant_internal
 

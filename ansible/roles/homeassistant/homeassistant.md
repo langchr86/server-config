@@ -14,11 +14,8 @@ Then we need to add the IP range of the container network as trusted proxy: `172
 Now save and restart.
 
 Next we need to install the `MQTT` integration.
-Use `homeassistant-mqtt` for server IP and no user and no password. The port should be kept at the default `1883`.
-Enable the flag for the search function.
-
-> Note: We do not define any MQTT credentials to work in anonymous mode.
-> You can define credentials but then also need to configure those in the sensors used.
+Use `homeassistant-mqtt` for the server and port `1883`, with username `mqtt` and password `mqtt`.
+Configure MQTT clients and sensors with the same credentials.
 
 
 Notes
