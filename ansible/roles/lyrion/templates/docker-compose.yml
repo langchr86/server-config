@@ -5,7 +5,6 @@ services:
     image: lmscommunity/lyrionmusicserver:9.1.1
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
       - {{ lyrion_config_folder }}:/config:rw
       - {{ lyrion_playlist_folder }}:/playlist:rw
       - {{ lyrion_music_folder }}:/music:ro
