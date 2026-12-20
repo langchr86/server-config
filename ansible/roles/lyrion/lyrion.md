@@ -5,7 +5,7 @@ Lyrion Media Server
 First Setup
 -----------
 
-Start your setup over the Web-UI on: `192.168.0.6:9000`.
+Start your setup over the Web-UI on: `<ip_address_main>:9000`.
 
 Select the appropriate Folders:
 
