@@ -9,7 +9,6 @@ networks=(
   homepage_caddy_net
   jellyfin_caddy_net
   jellyfin_homepage_net
-  mosquitto_homeassistant_net
   seerr_caddy_net
   vikunja_caddy_net
 )

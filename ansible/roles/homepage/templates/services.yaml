@@ -46,10 +46,10 @@
         icon: ddclient.svg
         server: local-docker
         container: ddclient
-    - MQTT-Broker:
+    - Home Assistant MQTT:
         icon: mqtt.svg
         server: local-docker
-        container: mosquitto
+        container: homeassistant-mqtt
     - JDownloader:
         icon: jdownloader2.png
         href: https://my.jdownloader.org

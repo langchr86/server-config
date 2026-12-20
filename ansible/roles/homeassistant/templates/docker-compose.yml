@@ -14,10 +14,21 @@ services:
       - SETUP_PORT=8123
     networks:
       - homeassistant_caddy_net
-      - mosquitto_homeassistant_net
+      - homeassistant_internal
+    depends_on:
+      homeassistant-mqtt:
+        condition: service_started
+
+  homeassistant-mqtt:
+    container_name: "homeassistant-mqtt"
+    image: eclipse-mosquitto:1.6.15
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    networks:
+      - homeassistant_internal
 
 networks:
   homeassistant_caddy_net:
     external: true
-  mosquitto_homeassistant_net:
-    external: true
+  homeassistant_internal:

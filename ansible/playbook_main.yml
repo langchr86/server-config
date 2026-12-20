@@ -189,7 +189,6 @@
     - role: wiki
     - role: mumble
     - role: bitwarden
-    - role: mosquitto
     - role: homeassistant
     - role: jellyfin
     - role: seerr
