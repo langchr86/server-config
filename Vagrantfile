@@ -20,7 +20,8 @@ Vagrant.configure("2") do |config|
   config.vm.define "main" do |main|
     main.vm.hostname = "vm-main"
     main.vm.network "private_network", ip: "192.168.10.6"
-    #main.vm.network "forwarded_port", guest: 53, host: 53       # adguard
+    main.vm.network "forwarded_port", guest: 53,   host: 53,   protocol: "tcp"  # AdGuard DNS
+    main.vm.network "forwarded_port", guest: 53,   host: 53,   protocol: "udp"  # AdGuard DNS
     main.vm.network "forwarded_port", guest: 3000, host: 3000   # adguard
     main.vm.network "forwarded_port", guest: 3483, host: 3483, protocol: "tcp"   # Lyrion: slimProto
     main.vm.network "forwarded_port", guest: 3483, host: 3483, protocol: "udp"   # Lyrion: slimProto
