@@ -14,7 +14,14 @@
         name: ntfs-3g
 
     - name: "Create NTFS filesystem on device: {{ filesystem.device }}"
-      ansible.builtin.shell: "mkfs.ntfs --fast --force --label {{ filesystem.label }} {{ filesystem.device }}"
+      ansible.builtin.command:
+        argv:
+          - mkfs.ntfs
+          - --fast
+          - --force
+          - --label
+          - "{{ filesystem.label }}"
+          - "{{ filesystem.device }}"
       changed_when: true
       when: blkid.rc != 0
 
