@@ -55,10 +55,22 @@
     name: snapd
     state: absent
 
+- name: Check whether snap.lxd.activate.service exists
+  become: true
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - show
+      - --property=LoadState
+      - --value
+      - snap.lxd.activate.service
+  register: snap_lxd_service
+  changed_when: false
+
 - name: Disable snap.lxd.activate.service
   become: true
   ansible.builtin.systemd_service:
     name: snap.lxd.activate.service
-    state: 'stopped'
+    state: stopped
     enabled: false
-  ignore_errors: true
+  when: snap_lxd_service.stdout != "not-found"
