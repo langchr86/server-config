@@ -10,7 +10,6 @@ skip_list:
   - name[missing]
   - name[play]
   - name[template]
-  - no-handler
   - risky-shell-pipe
   - role-name
   - var-naming

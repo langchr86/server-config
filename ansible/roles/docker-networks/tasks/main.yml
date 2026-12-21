@@ -22,12 +22,9 @@
     dest: "{{ service_file_path }}"
     mode: "u+rw"
   register: service_file
+  notify: reload_systemd_config
 
-- name: "Reload systemd config files"
-  become: true
-  ansible.builtin.systemd:
-    daemon_reload: true
-  when: service_file.changed
+- ansible.builtin.meta: flush_handlers
 
 - name: "Set enabled=true for: {{ service_name }}"
   become: true

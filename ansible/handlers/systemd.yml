@@ -1,0 +1,13 @@
+---
+
+- name: reload_systemd_config
+  become: true
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: restart_systemd_resolved
+  become: true
+  ansible.builtin.systemd:
+    name: systemd-resolved
+    enabled: true
+    state: restarted

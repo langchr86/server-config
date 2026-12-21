@@ -51,15 +51,9 @@
     src: "resolved-adguardhome.conf"
     dest: "/etc/systemd/resolved.conf.d/adguardhome.conf"
     mode: "u+rw"
-  register: resolved_config
+  notify: restart_systemd_resolved
 
-- name: "Restart systemd-resolved if config has changed"
-  become: true
-  ansible.builtin.systemd:
-    name: "systemd-resolved"
-    enabled: true
-    state: restarted
-  when: resolved_config.changed
+- ansible.builtin.meta: flush_handlers
 
 - ansible.builtin.include_role:
     name: docker-compose-service

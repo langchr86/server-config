@@ -6,13 +6,9 @@
     src: "wol@.service"
     dest: "{{ systemd_folder }}"
     mode: "u+rw"
-  register: service_template
+  notify: reload_systemd_config
 
-- name: Reload systemd config files
-  become: true
-  ansible.builtin.systemd:
-    daemon_reload: true
-  when: service_template.changed
+- ansible.builtin.meta: flush_handlers
 
 - name: "Set WOL enabled={{ enabled }} for: {{ device }}"
   become: true
