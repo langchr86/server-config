@@ -1,0 +1,15 @@
+---
+
+- name: generate_adguard_admin_password_hash
+  ansible.builtin.command: "htpasswd -B -C 10 -n -b {{ adguard_user }} {{ adguard_password }}"
+  changed_when: false
+  register: htpasswd_generate
+  no_log: true
+
+- name: update_adguard_admin_password
+  become: true
+  ansible.builtin.replace:
+    path: "{{ adguard_config_folder }}/AdGuardHome.yaml"
+    regexp: "adguardwebpassword"
+    replace: "{{ htpasswd_generate.stdout.split(':')[1] }}"
+  no_log: true

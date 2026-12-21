@@ -24,20 +24,9 @@
     dest: "{{ adguard_config_folder }}"
     mode: "u+rw"
     force: false
-  register: config_template
-
-- name: "Generate hash for Adguard admin password"
-  ansible.builtin.command: "htpasswd -B -C 10 -n -b {{ adguard_user }} {{ adguard_password }}"
-  changed_when: false
-  register: htpasswd_generate
-  when: config_template.changed
-
-- name: "Update Admin password in AdGuardHome.yaml"
-  ansible.builtin.replace:
-    path: "{{ adguard_config_folder }}/AdGuardHome.yaml"
-    regexp: "adguardwebpassword"
-    replace: "{{ htpasswd_generate.stdout.split(':')[1] }}"
-  when: config_template.changed
+  notify:
+    - generate_adguard_admin_password_hash
+    - update_adguard_admin_password
 
 - ansible.builtin.import_tasks: tasks/evaluate_uid.yml
   vars:
