@@ -1,4 +1,0 @@
-- hosts: all
-
-  pre_tasks:
-    - ansible.builtin.import_tasks: tasks/ubuntu_apt.yml
