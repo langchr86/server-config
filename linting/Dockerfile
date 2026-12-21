@@ -1,5 +1,5 @@
-# ubuntu:22.04
-FROM ubuntu@sha256:2fdb1cf4995abb74c035e5f520c0f3a46f12b3377a59e86ecca66d8606ad64f9
+# ubuntu:26.04
+FROM ubuntu@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # make dpkg noninteractive
 ENV DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true
@@ -8,13 +8,17 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends \
     software-properties-common \
     git \
-    python3-pip \
+    python3-venv \
   && rm -rf /var/lib/apt/lists/*
 
-RUN pip3 install \
+# create venv and add it to the PATH for "global" execution
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+RUN pip install \
   ansible \
-  ansible_lint==24.10.0 \
+  ansible_lint==26.11.1 \
   passlib \
-  yamllint==1.35.1
+  yamllint==1.38.0
 
 WORKDIR /ansible
