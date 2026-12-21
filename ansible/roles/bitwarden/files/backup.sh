@@ -26,8 +26,8 @@ tries=0
 until sqlite3 "file:/data/${DB_FILE}?mode=ro" ".backup '/backup/${DB_FILE}'"; do
   rm -f /backup/${DB_FILE}
   if (( ++tries >= max_tries )); then
-	   echo "Aborting after ${max_tries} failed DB backup attempts..."
-	   break
+	   echo "Aborting after ${max_tries} failed DB backup attempts..." >&2
+	   exit 1
   fi
   echo "DB backup failed. Retry #${tries}..."
   sleep 1
