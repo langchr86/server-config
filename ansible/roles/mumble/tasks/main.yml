@@ -7,14 +7,14 @@
     state: directory
     owner: "{{ mb_user }}"
     group: "{{ mb_group }}"
-    mode: "775"
+    mode: "750"
 
 - name: Create config subfolders
   become: true
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    mode: "775"
+    mode: "750"
   with_items:
     - "{{ mb_config_folder }}"
     - "{{ mb_data_folder }}"

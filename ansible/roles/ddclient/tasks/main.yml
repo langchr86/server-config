@@ -5,7 +5,7 @@
   ansible.builtin.file:
     path: "{{ app_folder }}"
     state: directory
-    mode: "744"
+    mode: "700"
 
 - name: "Copy config file {{ config_file }}"
   become: true

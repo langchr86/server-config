@@ -5,14 +5,14 @@
   ansible.builtin.file:
     path: "{{ caddy_app_folder }}"
     state: directory
-    mode: "744"
+    mode: "750"
 
 - name: "Create config folder: {{ caddy_config_folder }}"
   become: true
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    mode: "744"
+    mode: "750"
   with_items:
     - "{{ caddy_config_folder }}"
     - "{{ caddy_data_folder }}"
