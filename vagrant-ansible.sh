@@ -20,9 +20,10 @@ ansible-galaxy install -r ${SCRIPT_DIR}/ansible/requirements.yml
 
 cat ${SCRIPT_DIR}/infra_pw > /tmp/infra_pw
 
-export ANSIBLE_CONFIG=${SCRIPT_DIR}/ansible/ansible.cfg
+export ANSIBLE_CONFIG=${SCRIPT_DIR}/ansible/ansible-vagrant.cfg
 
 ansible-playbook \
+  --diff \
   --connection=local \
   --inventory 127.0.0.1, \
   --limit 127.0.0.1 \
