@@ -5,7 +5,6 @@
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    mode: '0775'
-    owner: "{{ ansible_facts.env.USER }}"
+    mode: 'u+rwx,g+rx'
     group: "users"
   with_items: "{{ folders }}"

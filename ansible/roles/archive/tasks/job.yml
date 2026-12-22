@@ -24,8 +24,7 @@
   ansible.builtin.file:
     path: "{{ item.src }}"
     state: directory
-    mode: "ug+rw"
-    owner: "{{ archive_job.user }}"
+    mode: "u+rw,g+r"
     group: 'users'
   with_items: "{{ archive_job.steps }}"
 
@@ -34,6 +33,5 @@
   ansible.builtin.file:
     path: "{{ archive_job.dest }}"
     state: directory
-    mode: "ug+rw"
-    owner: "{{ archive_job.user }}"
+    mode: "u+rw,g+r"
     group: 'users'
