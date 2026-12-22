@@ -4,8 +4,8 @@ services:
     container_name: "bitwarden"
     image: vaultwarden/server:1.37.5
     environment:
-      - WEBSOCKET_ENABLED=true
-      - ADMIN_TOKEN='$argon2id$v=19$m=65540,t=3,p=4$EXqCqPnRrVAYG+Z4umgSolMWTF4bMWJqmY1rXMRaopo$Nx9LHN+JDZudYSciOkZ/hW2N82APYkS0WREiTs7cntI'
+      WEBSOCKET_ENABLED: "true"
+      ADMIN_TOKEN: "{{ passwords.bw_admin_token | argon2id_hash(passwords.bw_admin_token_hash_salt) | replace('$', '$$') }}"
     volumes:
       - data:/data
     ports:

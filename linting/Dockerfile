@@ -18,6 +18,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 RUN pip install \
   ansible \
   ansible_lint==26.11.1 \
+  argon2-cffi \
   passlib \
   yamllint==1.38.0
 
