@@ -5,9 +5,11 @@
   ansible.posix.synchronize:
     src: "files/gallery/"
     dest: "/share/web/gallery"
+    archive: false
 
 - name: "Install example files: fileshare"
   when: deploy_examples
   ansible.posix.synchronize:
     src: "files/fileshare/"
     dest: "/share/web/fileshare"
+    archive: false
