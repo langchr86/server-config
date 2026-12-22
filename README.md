@@ -28,11 +28,6 @@ The following diagram gives an overview of the relevant hosts and some data flow
 The following services are available:
 
 * local file access: [samba](https://www.samba.org/)
-* SSH access hardened by using the following guides and tools:
-  * [ssh-audit.com](https://www.ssh-audit.com/)
-  * [ssh-audit.com/hardening_guides.html](https://www.ssh-audit.com/hardening_guides.html)
-  * [ssh-jumphost-vs-wireguard-jumphost](https://www.procustodibus.com/blog/2021/12/ssh-jumphost-vs-wireguard-jumphost/)
-  * [secure-secure-shell](https://blog.stribik.technology/2015/01/04/secure-secure-shell.html)
 * RAID1 and change history: [btrfs](https://btrfs.wiki.kernel.org/index.php/Main_Page)
   and [btrbk](https://github.com/digint/btrbk)
 * automatic server and client backups: [rsync and rsync-daemon](https://en.wikipedia.org/wiki/Rsync)
@@ -81,6 +76,23 @@ See the following step-by-step guides:
 * [Common steps for deployment on Ubuntu Host](/docs/deployment-ubuntu.md)
 * [Deployment of main server](/docs/lang-main.md)
 * [Deployment of backup server](/docs/lang-backup.md)
+
+
+
+Hardening
+---------
+
+The following steps are done to limit the surface for cyber-attacks:
+
+* SSH access hardened by using the following guides and tools:
+  * [ssh-audit.com](https://www.ssh-audit.com/)
+  * [ssh-audit.com/hardening_guides.html](https://www.ssh-audit.com/hardening_guides.html)
+  * [ssh-jumphost-vs-wireguard-jumphost](https://www.procustodibus.com/blog/2021/12/ssh-jumphost-vs-wireguard-jumphost/)
+  * [secure-secure-shell](https://blog.stribik.technology/2015/01/04/secure-secure-shell.html)
+* Port scan for public IP: `nmap -Pn langchr86.ch`.
+  This should only show `443/tcp` (https) and `8089/tcp` (FRITZ!Box TR-069).
+* Disable dangerous things on the router: [router.md](/docs/router.md).
+* Register only a wildcard certificate on the DNS.
 
 
 
