@@ -28,6 +28,7 @@
     src: "{{ compose_template }}"
     dest: "{{ compose_file_path }}"
     mode: "u+rw"
+  no_log: true
   register: compose
 
 - name: "Set enabled={{ service_enabled }} for: {{ service_name }}"
