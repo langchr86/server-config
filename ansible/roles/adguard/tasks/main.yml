@@ -17,7 +17,6 @@
   with_items:
     - "{{ adguard_config_folder }}"
     - "{{ adguard_work_folder }}"
-    - "/etc/systemd/resolved.conf.d"
 
 - name: "Prepare configuration template. Only if no file exist."
   become: true
@@ -48,6 +47,15 @@
 - ansible.builtin.import_tasks: tasks/evaluate_gid.yml
   vars:
     group_name: "{{ adguard_group }}"
+
+- name: "Ensure systemd-resolved configuration directory exists"
+  become: true
+  ansible.builtin.file:
+    path: "/etc/systemd/resolved.conf.d"
+    state: directory
+    owner: "root"
+    group: "root"
+    mode: "0755"
 
 - name: "Ensure systemd-resolved DNSStubListener is not listening on port 53"
   become: true
