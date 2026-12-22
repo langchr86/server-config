@@ -1,0 +1,55 @@
+---
+
+- hosts: all
+  pre_tasks:
+    - ansible.builtin.include_vars:
+        file: passwords.yml
+        name: passwords
+      no_log: true
+
+    - ansible.builtin.set_fact:
+        main_user: "clang"
+        main_password: "{{ passwords.clang }}"
+      no_log: true
+
+    - ansible.builtin.set_fact:
+        podman_user: "{{ main_user }}"
+
+    - ansible.builtin.import_tasks: tasks/ubuntu_apt.yml
+    - ansible.builtin.import_tasks: tasks/basic_setup.yml
+
+  handlers:
+    - ansible.builtin.import_tasks: handlers/systemd.yml
+
+  roles:
+    - role: users
+      vars:
+        users_users:
+          - { name: "{{ main_user }}", password: "{{ main_password }}" }
+          - { name: "velin", password: "{{ passwords.velin }}" }
+
+    - role: ssh
+      vars:
+        ssh_pub_files:
+          - 'eddsa-key-clang-privat-20220905.opub'
+
+    - role: ansible-collection-vladgh-samba
+      become: true
+      vars:
+        samba_mitigate_cve_2017_7494: false
+        samba_global_include: "samba-global-include.conf"
+        samba_users:
+          - name: "{{ main_user }}"
+            password: "{{ main_password }}"
+        samba_shares:
+          - name: "share-main"
+            path: "/share"
+            browseable: true
+            owner: "{{ main_user }}"
+            group: "users"
+            write_list: "{{ main_user }}"
+
+
+    - role: jellyfin-podman
+      vars:
+        jellyfin_podman_devices: []

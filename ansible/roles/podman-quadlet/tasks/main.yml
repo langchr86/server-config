@@ -1,0 +1,174 @@
+---
+
+- name: Check mandatory Podman Quadlet variables
+  ansible.builtin.assert:
+    that:
+      - podman_user is defined
+      - podman_quadlet_templates | length > 0
+      - podman_quadlet_services | length > 0
+
+- name: Install rootless Podman dependencies
+  become: true
+  ansible.builtin.package:
+    name:
+      - podman
+      - uidmap
+      - slirp4netns
+      - fuse-overlayfs
+      - acl
+    state: present
+
+- name: Read the Podman service account
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ podman_user }}"
+
+- name: Set Podman service account facts
+  ansible.builtin.set_fact:
+    podman_user_uid: "{{ ansible_facts.getent_passwd[podman_user][1] | int }}"
+    podman_user_gid: "{{ ansible_facts.getent_passwd[podman_user][2] | int }}"
+    podman_user_home: "{{ ansible_facts.getent_passwd[podman_user][4] }}"
+
+- name: Set rootless Podman runtime directory
+  ansible.builtin.set_fact:
+    podman_user_runtime_dir: "/run/user/{{ podman_user_uid }}"
+
+- name: Set rootless Podman D-Bus address
+  ansible.builtin.set_fact:
+    podman_user_dbus_address: "unix:path={{ podman_user_runtime_dir }}/bus"
+
+- name: Set rootless Podman systemd environment
+  ansible.builtin.set_fact:
+    podman_user_systemd_environment:
+      HOME: "{{ podman_user_home }}"
+      XDG_RUNTIME_DIR: "{{ podman_user_runtime_dir }}"
+      DBUS_SESSION_BUS_ADDRESS: "{{ podman_user_dbus_address }}"
+
+- name: Check whether subordinate UID mappings exist
+  become: true
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -qE
+      - "^{{ podman_user }}:"
+      - /etc/subuid
+  changed_when: false
+  failed_when: subordinate_uid_check.rc not in [0, 1]
+  register: subordinate_uid_check
+
+- name: Add subordinate UID mapping
+  become: true
+  ansible.builtin.lineinfile:
+    path: /etc/subuid
+    line: "{{ podman_user }}:{{ podman_subuid_start }}:{{ podman_subuid_count }}"
+    create: true
+    mode: "0644"
+  when: subordinate_uid_check.rc == 1
+
+- name: Check whether subordinate GID mappings exist
+  become: true
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -qE
+      - "^{{ podman_user }}:"
+      - /etc/subgid
+  changed_when: false
+  failed_when: subordinate_gid_check.rc not in [0, 1]
+  register: subordinate_gid_check
+
+- name: Add subordinate GID mapping
+  become: true
+  ansible.builtin.lineinfile:
+    path: /etc/subgid
+    line: "{{ podman_user }}:{{ podman_subuid_start }}:{{ podman_subuid_count }}"
+    create: true
+    mode: "0644"
+  when: subordinate_gid_check.rc == 1
+
+- name: Check rootless Podman lingering
+  become: true
+  ansible.builtin.stat:
+    path: "/var/lib/systemd/linger/{{ podman_user }}"
+  register: podman_linger_file
+
+- name: Enable the rootless Podman user manager at boot
+  become: true
+  ansible.builtin.command:
+    argv:
+      - loginctl
+      - enable-linger
+      - "{{ podman_user }}"
+  when: not podman_linger_file.stat.exists
+
+- name: Create the rootless Quadlet directory
+  become: true
+  ansible.builtin.file:
+    path: "{{ podman_user_home }}/.config/containers/systemd"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0700"
+
+- name: Template Quadlet files from the service role
+  become: true
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "{{ podman_user_home }}/.config/containers/systemd/{{ item.dest }}"
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0600"
+  loop: "{{ podman_quadlet_templates }}"
+  loop_control:
+    label: "{{ item.dest }}"
+  no_log: true
+  register: podman_quadlet_template_result
+
+- name: Reload the rootless systemd manager
+  become: true
+  become_user: "{{ podman_user }}"
+  ansible.builtin.systemd_service:
+    scope: user
+    daemon_reload: true
+  environment: "{{ podman_user_systemd_environment }}"
+  when: podman_quadlet_template_result.changed
+
+- name: Ensure rootless Quadlet services are running
+  become: true
+  become_user: "{{ podman_user }}"
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    scope: user
+    state: "{{ 'restarted' if podman_quadlet_template_result.changed else 'started' }}"
+  environment: "{{ podman_user_systemd_environment }}"
+  loop: "{{ podman_quadlet_services }}"
+
+# TODO(clang): extract into common podman setup
+- name: Install the rootless Podman auto-update timer
+  ansible.builtin.include_role:
+    name: systemd-timer
+  vars:
+    sd_timer_name: podman_auto_update
+    sd_timer_command: >-
+      /usr/bin/runuser -u {{ podman_user }} -- /usr/bin/env
+      HOME={{ podman_user_systemd_environment.HOME }}
+      XDG_RUNTIME_DIR={{ podman_user_systemd_environment.XDG_RUNTIME_DIR }}
+      DBUS_SESSION_BUS_ADDRESS={{ podman_user_systemd_environment.DBUS_SESSION_BUS_ADDRESS }}
+      /usr/bin/podman auto-update
+    sd_timer_OnCalendar: "Mon *-*-* 04:00:00"
+  when: auto_update
+
+- name: Install periodic rootless Podman restart timers
+  ansible.builtin.include_role:
+    name: systemd-timer
+  vars:
+    sd_timer_name: "{{ item | regex_replace('\\.service$', '') }}_periodic_restart"
+    sd_timer_command: >-
+      /usr/bin/runuser -u {{ podman_user }} -- /usr/bin/env
+      HOME={{ podman_user_systemd_environment.HOME }}
+      XDG_RUNTIME_DIR={{ podman_user_systemd_environment.XDG_RUNTIME_DIR }}
+      DBUS_SESSION_BUS_ADDRESS={{ podman_user_systemd_environment.DBUS_SESSION_BUS_ADDRESS }}
+      /usr/bin/systemctl --user try-restart {{ item }}
+    sd_timer_OnCalendar: "Mon *-*-* 04:00:00"
+  loop: "{{ podman_quadlet_services }}"
+  when: periodic_restart and not auto_update

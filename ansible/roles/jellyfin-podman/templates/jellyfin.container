@@ -1,0 +1,49 @@
+[Unit]
+Description=Jellyfin media server
+
+
+[Container]
+ContainerName=jellyfin
+Image=docker.io/jellyfin/jellyfin:latest
+UserNS=keep-id
+User={{ jellyfin_podman_uid }}:{{ jellyfin_podman_gid }}
+
+{% if auto_update %}
+AutoUpdate=registry
+{% endif %}
+
+Volume=/etc/localtime:/etc/localtime:ro
+Volume={{ jellyfin_podman_config_folder }}:/config
+Volume={{ jellyfin_podman_cache_folder }}:/cache
+
+{% for mount in jellyfin_podman_media_mounts %}
+Volume={{ mount.source }}:{{ mount.destination }}:ro
+{% endfor %}
+
+PublishPort=8096:8096/tcp
+PublishPort=7359:7359/udp
+PublishPort=1900:1900/udp
+
+{% for device in jellyfin_podman_devices %}
+AddDevice={{ device }}
+{% endfor %}
+
+{% if jellyfin_podman_devices | length > 0 %}
+GroupAdd=keep-groups
+{% endif %}
+
+Network=jellyfin-caddy.network
+Network=jellyfin-homepage.network
+
+
+[Service]
+TimeoutStartSec=15min
+
+{% if auto_restart_if_failing %}
+Restart=always
+RestartSec=5s
+{% endif %}
+
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,76 @@
+---
+
+- name: Read the rootless Jellyfin account
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ podman_user }}"
+
+- name: Set Jellyfin account facts
+  ansible.builtin.set_fact:
+    jellyfin_podman_uid: "{{ ansible_facts.getent_passwd[podman_user][1] | int }}"
+    jellyfin_podman_gid: "{{ ansible_facts.getent_passwd[podman_user][2] | int }}"
+    jellyfin_podman_home: "{{ ansible_facts.getent_passwd[podman_user][4] }}"
+
+- name: Create Jellyfin app directory
+  become: true
+  ansible.builtin.file:
+    path: "{{ jellyfin_podman_app_folder }}"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ jellyfin_podman_gid }}"
+    mode: "0750"
+
+- name: Create Jellyfin configuration directory
+  become: true
+  ansible.builtin.file:
+    path: "{{ jellyfin_podman_config_folder }}"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ jellyfin_podman_gid }}"
+    mode: "0750"
+
+- name: Create Jellyfin cache directory
+  become: true
+  ansible.builtin.file:
+    path: "{{ jellyfin_podman_cache_folder }}"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ jellyfin_podman_gid }}"
+    mode: "0750"
+
+- name: Ensure Jellyfin media mount points exist
+  become: true
+  ansible.builtin.file:
+    path: "{{ item.source }}"
+    state: directory
+  loop: "{{ jellyfin_podman_media_mounts }}"
+  loop_control:
+    label: "{{ item.source }}"
+
+- name: Add the rootless Jellyfin account to hardware access groups
+  become: true
+  ansible.builtin.user:
+    name: "{{ podman_user }}"
+    groups:
+      - render
+      - video
+    append: true
+  when: jellyfin_podman_devices | length > 0
+
+- name: Capture the Jellyfin role template path
+  ansible.builtin.set_fact:
+    jellyfin_podman_role_path: "{{ role_path }}"
+
+- name: Configure rootless Jellyfin Quadlets
+  ansible.builtin.include_role:
+    name: podman-quadlet
+  vars:
+    podman_quadlet_templates:
+      - {src: "{{ jellyfin_podman_role_path }}/templates/jellyfin.container", dest: "jellyfin.container"}
+      - {src: "{{ jellyfin_podman_role_path }}/templates/jellyfin-caddy.network", dest: "jellyfin-caddy.network"}
+      - {src: "{{ jellyfin_podman_role_path }}/templates/jellyfin-homepage.network", dest: "jellyfin-homepage.network"}
+    podman_quadlet_services:
+      - jellyfin.service
+    auto_restart_if_failing: "{{ jellyfin_podman_auto_restart_if_failing }}"
+    auto_update: "{{ jellyfin_podman_auto_update }}"
+    periodic_restart: "{{ jellyfin_podman_periodic_restart }}"

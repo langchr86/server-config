@@ -1,0 +1,9 @@
+---
+
+podman_subuid_start: 100000
+podman_subuid_count: 65536
+podman_quadlet_templates: []
+podman_quadlet_services: []
+auto_restart_if_failing: false
+auto_update: false
+periodic_restart: false

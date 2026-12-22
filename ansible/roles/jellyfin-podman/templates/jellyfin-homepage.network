@@ -1,0 +1,5 @@
+[Network]
+NetworkName=jellyfin_homepage_net
+
+[Install]
+WantedBy=default.target

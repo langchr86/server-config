@@ -17,6 +17,8 @@ Vagrant.configure("2") do |config|
   end
 
 
+    # TODO(clang): remove the forwarded ports. THey are not relevant when using 192.168.10.x
+
   config.vm.define "main" do |main|
     main.vm.hostname = "vm-main"
     main.vm.network "private_network", ip: "192.168.10.6"
@@ -48,6 +50,16 @@ Vagrant.configure("2") do |config|
 
     backup.vm.provision "shell",
         inline: "/vagrant/vagrant-ansible.sh playbook_backup.yml",
+        privileged: false
+  end
+
+  config.vm.define "podman" do |podman|
+    podman.vm.hostname = "vm-podman"
+    podman.vm.network "private_network", ip: "192.168.10.7"
+    podman.vm.network "forwarded_port", guest: 8096, host: 8097 # Jellyfin
+
+    podman.vm.provision "shell",
+        inline: "/vagrant/vagrant-ansible.sh playbook_podman.yml",
         privileged: false
   end
 end
