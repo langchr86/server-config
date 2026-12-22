@@ -6,14 +6,27 @@
     name: fs.inotify.max_user_watches
     value: "524288"
 
-- name: Create config folder
+- name: Get Jellyfin GPU render group
+  ansible.builtin.getent:
+    database: group
+    key: "render"
+
+- name: Define variable for render group GID
+  ansible.builtin.set_fact:
+    jf_render_gid: "{{ ansible_facts.getent_group['render'][1] }}"
+
+- name: Create folders
   become: true
   ansible.builtin.file:
-    path: "{{ jf_config_folder }}"
+    path: "{{ item }}"
     state: directory
     owner: "{{ jf_user }}"
     group: "{{ jf_group }}"
     mode: "u+rw"
+  with_items:
+    - "{{ jf_service_folder }}"
+    - "{{ jf_config_folder }}"
+    - "{{ jf_cache_folder }}"
 
 - ansible.builtin.import_tasks: tasks/evaluate_uid.yml
   vars:

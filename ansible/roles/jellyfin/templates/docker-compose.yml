@@ -2,13 +2,12 @@
 services:
   jellyfin:
     container_name: "jellyfin"
-    image: lscr.io/linuxserver/jellyfin:latest
-    environment:
-      - PUID={{ uid }}
-      - PGID={{ gid }}
+    image: jellyfin/jellyfin:latest
+    user: "{{ uid }}:{{ gid }}"
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - {{ jf_config_folder }}:/config
+      - {{ jf_cache_folder }}:/cache
       - /share/Audios/:/media/audios:ro
       - /share/Bilder/:/media/images:ro
       - /share/Bücher/:/media/books:ro
@@ -19,6 +18,8 @@ services:
       - 1900:1900/udp
     devices:
       - /dev/dri:/dev/dri
+    group_add:
+      - "{{ jf_render_gid }}"
     networks:
       - jellyfin_caddy_net
       - jellyfin_homepage_net
