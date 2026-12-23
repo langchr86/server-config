@@ -102,7 +102,7 @@
               - { name: "bitwarden", src: "/config/bitwarden" }
               - { name: "homeassistant", src: "/config/homeassistant", opts: '--exclude="home-assistant_v2.db*"' }
               - { name: "jdownloader", src: "/config/jdownloader" }
-              - { name: "jellyfin", src: "/config/jellyfin", systemctl_pause: true, opts: '--exclude="cache" --exclude="data/metadata" --exclude="data/transcodes"' }
+              - { name: "jellyfin", src: "/config/jellyfin", systemctl_pause: true, opts: '--exclude="cache" --exclude="config/metadata"' }
               - { name: "seerr", src: "/config/seerr", systemctl_pause: true }
               - { name: "lyrion", src: "/config/lyrion", opts: '--exclude="config/cache"' }
               - { name: "mumble", src: "/config/mumble", systemctl_pause: true }
