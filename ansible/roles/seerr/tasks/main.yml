@@ -8,7 +8,6 @@
     owner: "{{ js_user }}"
     group: "{{ js_group }}"
     mode: "u+rw"
-    recurse: true
 
 - ansible.builtin.import_tasks: tasks/evaluate_uid.yml
   vars:

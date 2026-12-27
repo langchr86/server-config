@@ -20,7 +20,6 @@
     path: "{{ compose_service_folder }}"
     state: directory
     mode: "u+rw"
-    recurse: true
 
 - name: "Create docker compose file: {{ compose_file_path }}"
   become: true

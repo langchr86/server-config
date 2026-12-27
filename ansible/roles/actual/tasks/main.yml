@@ -8,7 +8,6 @@
     owner: "{{ actual_user }}"
     group: "{{ actual_group }}"
     mode: "ug+rw"
-    recurse: true
 
 - ansible.builtin.include_role:
     name: docker-compose-service

@@ -32,7 +32,6 @@
     state: directory
     group: 'users'
     mode: '0775'
-    recurse: true
 
 - name: "Ensure volume group '{{ vg.mount_path }}' is accessible by user '{{ ansible_facts.env.USER }}'"
   become: true

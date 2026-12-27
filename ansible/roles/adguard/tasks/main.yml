@@ -13,7 +13,6 @@
     owner: "{{ adguard_user }}"
     group: "{{ adguard_group }}"
     mode: "u+rwx"
-    recurse: true
   with_items:
     - "{{ adguard_config_folder }}"
     - "{{ adguard_work_folder }}"

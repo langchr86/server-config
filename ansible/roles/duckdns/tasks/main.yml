@@ -22,7 +22,6 @@
     path: "{{ ddns_script_folder }}"
     state: directory
     mode: "u+rw"
-    recurse: true
 
 - name: "Create update script: '{{ ddns_script }}'"
   become: true

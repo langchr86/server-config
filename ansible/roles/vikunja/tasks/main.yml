@@ -8,7 +8,6 @@
     owner: "{{ vikunja_user }}"
     group: "{{ vikunja_group }}"
     mode: "u+rw"
-    recurse: true
   with_items:
     - "{{ vikunja_config_folder }}"
     - "{{ vikunja_files_folder }}"
