@@ -32,6 +32,17 @@
   environment: "{{ podman_user_systemd_environment }}"
   loop: "{{ podman_quadlet_services }}"
 
+- name: Ensure rootless Quadlet services are forcefully restarted
+  become: true
+  become_user: "{{ podman_user }}"
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    scope: user
+    state: restarted
+  environment: "{{ podman_user_systemd_environment }}"
+  loop: "{{ podman_quadlet_services }}"
+  when: podman_quadlet_force_restart
+
 - name: Install periodic rootless Podman restart timers
   ansible.builtin.include_role:
     name: systemd-timer

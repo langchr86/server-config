@@ -47,7 +47,5 @@ Useful documentation by topic:
 ## Validation
 
 * Validate YAML and Ansible changes with `linting/lint.sh` when Docker is available.
-* For behavior changes, use the Vagrant environment described in `docs/vagrant-development.md`
-  and target the relevant VM with `vagrant provision <main|backup>`.
-* Before deployment, verify only the intended playbook or role is affected
-  and distinguish local test values from real vault values.
+* Do not try to run Vagrant, Ansible or Docker commands. Simply create the needed files.
+  I will test them and give feedback.

@@ -5,10 +5,11 @@ Description=Jellyfin media server
 [Container]
 ContainerName=jellyfin
 Image=ghcr.io/jellyfin/jellyfin:latest
+AutoUpdate=registry
+
 UserNS=keep-id
 User={{ podman_user_uid }}:{{ podman_user_gid }}
 
-AutoUpdate=registry
 
 Volume=/etc/localtime:/etc/localtime:ro
 Volume={{ jellyfin_config_folder }}:/config
