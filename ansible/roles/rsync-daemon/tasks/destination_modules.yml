@@ -28,7 +28,7 @@
     state: directory
     mode: '0755'
     owner: "{{ module.user_name }}"
-    group: "users"
+    group: "{{ main_group }}"
 
 - name: "Create subfolders for user: '{{ module.user_name }}'"
   become: true
@@ -37,6 +37,6 @@
     state: directory
     mode: '0755'
     owner: "{{ module.user_name }}"
-    group: "users"
+    group: "{{ main_group }}"
   when: module.subfolders is defined
   with_items: "{{ module.subfolders }}"

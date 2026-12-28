@@ -5,8 +5,8 @@
   ansible.builtin.file:
     path: "{{ ha_config_folder }}"
     state: directory
-    owner: "{{ user }}"
-    group: "{{ group }}"
+    owner: "{{ main_user }}"
+    group: "{{ main_group }}"
     mode: "750"
 
 - name: Create config subfolders

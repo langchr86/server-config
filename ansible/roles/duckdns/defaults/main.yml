@@ -1,7 +1,5 @@
 ---
 
-ddns_user: "{{ ansible_facts.env.USER }}"
-ddns_group: "users"
 ddns_config_folder: "/config/duckdns"
 ddns_script_folder: "/opt/duckdns_scripts"
 ddns_script: "{{ ddns_script_folder }}/duckdns-update.sh"

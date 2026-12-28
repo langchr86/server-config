@@ -5,10 +5,16 @@
         file: passwords.yml
         name: passwords
       no_log: true
+
     - ansible.builtin.set_fact:
-        main_user: "clang"
         main_password: "{{ passwords.clang }}"
       no_log: true
+
+    - name: Validate main account and group
+      ansible.builtin.assert:
+        that:
+          - main_user is defined and main_user is string and (main_user | trim | length > 0)
+          - main_group is defined and main_group is string and (main_group | trim | length > 0)
 
     - ansible.builtin.import_tasks: tasks/ubuntu_apt.yml
     - ansible.builtin.import_tasks: tasks/basic_setup.yml
@@ -146,18 +152,18 @@
             path: "/mnt/pool-main/subvolumes/share-main"
             browseable: true
             owner: "{{ main_user }}"
-            group: "users"
+            group: "{{ main_group }}"
             write_list: "{{ main_user }}"
           - name: "snapshots"
             path: "/mnt/pool-main/snapshots"
             browseable: true
             owner: "{{ main_user }}"
-            group: "users"
+            group: "{{ main_group }}"
           - name: "share-common"
             path: "/share-common"
             browseable: true
             owner: "{{ main_user }}"
-            group: "users"
+            group: "{{ main_group }}"
             write_list: "{{ main_user }} velin"
 
     - role: disk-monitoring

@@ -41,10 +41,10 @@
     fstype: "{{ filesystem.type }}"
     state: mounted
 
-- name: "Ensure filesystem '{{ filesystem.mount_path }}' is accessible by 'users' group and user '{{ ansible_facts.env.USER }}'"
+- name: "Ensure filesystem '{{ filesystem.mount_path }}' is accessible by '{{ main_group }}' group and user '{{ main_user }}'"
   become: true
   ansible.builtin.file:
     path: '{{ filesystem.mount_path }}'
-    owner: '{{ ansible_facts.env.USER }}'
-    group: 'users'
+    owner: '{{ main_user }}'
+    group: '{{ main_group }}'
     mode: '0775'

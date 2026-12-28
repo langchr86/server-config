@@ -5,8 +5,8 @@
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    owner: "{{ cs2_user }}"
-    group: "{{ cs2_group }}"
+    owner: "{{ main_user }}"
+    group: "{{ main_group }}"
     mode: "755"
   with_items:
     - "{{ cs2_app_folder }}"

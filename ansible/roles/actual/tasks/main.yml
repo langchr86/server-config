@@ -5,8 +5,8 @@
   ansible.builtin.file:
     path: "{{ actual_data_folder }}"
     state: directory
-    owner: "{{ actual_user }}"
-    group: "{{ actual_group }}"
+    owner: "{{ main_user }}"
+    group: "{{ main_group }}"
     mode: "ug+rw"
 
 - ansible.builtin.include_role:

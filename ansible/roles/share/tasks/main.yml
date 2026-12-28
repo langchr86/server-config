@@ -6,8 +6,8 @@
     path: "{{ share_source }}"
     state: directory
     mode: '0775'
-    owner: "{{ ansible_facts.env.USER }}"
-    group: "users"
+    owner: "{{ main_user }}"
+    group: "{{ main_group }}"
 
 - name: "Create central symlink to main share: '{{ share_path }}' -> '{{ share_source }}'"
   become: true

@@ -5,11 +5,11 @@
   ansible.builtin.user:
     name: "{{ users_user.name }}"
 
-- name: "Add user '{{ users_user.name }}' to group '{{ main_users_group_name }}'"
+- name: "Add user '{{ users_user.name }}' to group '{{ main_group }}'"
   become: true
   ansible.builtin.user:
     name: "{{ users_user.name }}"
-    groups: "{{ main_users_group_name }}"
+    groups: "{{ main_group }}"
     append: true
 
 - name: "Change password of user: '{{ users_user.name }}'"

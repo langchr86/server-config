@@ -5,8 +5,8 @@
   ansible.builtin.file:
     path: "{{ mb_app_folder }}"
     state: directory
-    owner: "{{ mb_user }}"
-    group: "{{ mb_group }}"
+    owner: "{{ main_user }}"
+    group: "{{ main_group }}"
     mode: "750"
 
 - name: Create config subfolders

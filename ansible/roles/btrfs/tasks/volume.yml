@@ -34,11 +34,11 @@
     fstype: btrfs
     state: mounted
 
-- name: "Ensure volume '{{ volume.mount_path }}' is accessible by user '{{ ansible_facts.env.USER }}'"
+- name: "Ensure volume '{{ volume.mount_path }}' is accessible by user '{{ main_user }}'"
   become: true
   ansible.builtin.file:
     path: '{{ volume.mount_path }}'
-    owner: '{{ ansible_facts.env.USER }}'
+    owner: '{{ main_user }}'
     mode: '0775'
 
 - ansible.builtin.import_tasks: tasks/volume-status.yml

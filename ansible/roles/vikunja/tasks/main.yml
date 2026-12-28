@@ -5,8 +5,8 @@
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    owner: "{{ vikunja_user }}"
-    group: "{{ vikunja_group }}"
+    owner: "{{ main_user }}"
+    group: "{{ main_group }}"
     mode: "u+rw"
   with_items:
     - "{{ vikunja_config_folder }}"
@@ -15,11 +15,11 @@
 
 - ansible.builtin.import_tasks: tasks/evaluate_uid.yml
   vars:
-    user_name: "{{ vikunja_user }}"
+    user_name: "{{ main_user }}"
 
 - ansible.builtin.import_tasks: tasks/evaluate_gid.yml
   vars:
-    group_name: "{{ vikunja_group }}"
+    group_name: "{{ main_group }}"
 
 - ansible.builtin.include_role:
     name: docker-compose-service

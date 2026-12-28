@@ -9,7 +9,7 @@
     sd_timer_name: "{{ job.name }}"
     sd_timer_command: "{{ script }}"
     sd_timer_OnCalendar: "{{ job.timer_OnCalendar | default('*-*-* 03:00:00') }}"
-    sd_timer_user: "{{ job.user | default(ansible_facts.env.USER) }}"
+    sd_timer_user: "{{ job.user | default(main_user) }}"
     sd_timer_persistent: true
 
 - name: "Create job script: '{{ script }}'"
@@ -25,7 +25,7 @@
     path: "{{ item.src }}"
     state: directory
     mode: "u+rw,g+r"
-    group: 'users'
+    group: "{{ main_group }}"
   when: item.src is not search(":")
   with_items: "{{ job.steps }}"
 
@@ -35,6 +35,6 @@
     path: "{{ item.dest }}"
     state: directory
     mode: "u+rw,g+r"
-    group: 'users'
+    group: "{{ main_group }}"
   when: item.dest is not search(":")
   with_items: "{{ job.steps }}"

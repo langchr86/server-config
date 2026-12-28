@@ -1,7 +1,7 @@
 ---
 
 adguard_user: "{{ ansible_facts.env.USER }}"
-adguard_group: "users"
+adguard_group: "{{ main_group }}"
 adguard_service_name: "adguard"
 adguard_config_folder: "/config/{{ adguard_service_name }}/conf"
 adguard_work_folder: "/config/{{ adguard_service_name }}/work"

@@ -1,7 +1,5 @@
 ---
 
-vikunja_user: "{{ ansible_facts.env.USER }}"
-vikunja_group: "users"
 vikunja_service_name: "vikunja"
 vikunja_config_folder: "/config/vikunja"
 vikunja_files_folder: "{{ vikunja_config_folder }}/files"

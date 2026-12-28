@@ -1,7 +1,5 @@
 ---
 
-jf_user: "{{ ansible_facts.env.USER }}"
-jf_group: "users"
 jf_service_name: "jellyfin"
 jf_service_folder: "/config/jellyfin"
 jf_config_folder: "{{ jf_service_folder }}/config"

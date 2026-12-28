@@ -1,5 +1,3 @@
 ---
 
-user: "{{ ansible_facts.env.USER }}"
-group: "users"
 ha_config_folder: "/config/homeassistant"

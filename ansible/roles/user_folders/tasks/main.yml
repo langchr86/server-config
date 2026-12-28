@@ -6,5 +6,5 @@
     path: "{{ item }}"
     state: directory
     mode: 'u+rwx,g+rx'
-    group: "users"
+    group: "{{ main_group }}"
   with_items: "{{ folders }}"

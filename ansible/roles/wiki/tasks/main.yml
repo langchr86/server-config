@@ -5,8 +5,8 @@
   ansible.builtin.file:
     path: "{{ wiki_web_folder }}"
     state: directory
-    owner: "{{ ansible_facts.env.USER }}"
-    group: "users"
+    owner: "{{ main_user }}"
+    group: "{{ main_group }}"
     mode: "774"
 
 - name: "Install mdwiki framework"

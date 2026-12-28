@@ -1,7 +1,5 @@
 ---
 
-mb_user: "{{ ansible_facts.env.USER }}"
-mb_group: "users"
 mb_cert_user: "root"
 mb_cert_group: "root"
 mb_service_name: "mumble"

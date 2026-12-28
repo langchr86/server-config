@@ -13,8 +13,8 @@
     path: "{{ ddns_config_folder }}"
     state: directory
     mode: "u+rw"
-    owner: "{{ ddns_user }}"
-    group: "{{ ddns_group }}"
+    owner: "{{ main_user }}"
+    group: "{{ main_group }}"
 
 - name: "Create scripts folder: '{{ ddns_script_folder }}'"
   become: true
