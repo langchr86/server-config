@@ -20,10 +20,6 @@
     label: "{{ item.dest }}"
   no_log: true
   register: podman_quadlet_template_result
-  notify: reload_podman_user_systemd
-
-- name: Run pending handlers before managing rootless Quadlet services
-  ansible.builtin.meta: flush_handlers
 
 - name: Ensure rootless Quadlet services are running
   become: true
@@ -31,6 +27,7 @@
   ansible.builtin.systemd_service:
     name: "{{ item }}"
     scope: user
+    daemon_reload: "{{ podman_quadlet_template_result.changed }}"
     state: "{{ 'restarted' if podman_quadlet_template_result.changed else 'started' }}"
   environment: "{{ podman_user_systemd_environment }}"
   loop: "{{ podman_quadlet_services }}"
