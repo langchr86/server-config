@@ -2,6 +2,4 @@
 
 podman_quadlet_templates: []
 podman_quadlet_services: []
-auto_restart_if_failing: false
-auto_update: false
-periodic_restart: false
+podman_quadlet_periodic_restart: false

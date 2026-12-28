@@ -12,9 +12,6 @@
         main_password: "{{ passwords.clang }}"
       no_log: true
 
-    - ansible.builtin.set_fact:
-        podman_user: "{{ main_user }}"
-
     - ansible.builtin.import_tasks: tasks/ubuntu_apt.yml
     - ansible.builtin.import_tasks: tasks/basic_setup.yml
 
@@ -51,4 +48,4 @@
 
     - role: jellyfin-podman
       vars:
-        jellyfin_podman_devices: []
+        jellyfin_devices: []

@@ -14,7 +14,6 @@
       - slirp4netns
       - fuse-overlayfs
       - acl
-    state: present
 
 - name: Read the Podman service account
   ansible.builtin.getent:
@@ -91,10 +90,11 @@
     name: systemd-timer
   vars:
     sd_timer_name: podman_auto_update
+    sd_timer_user: "{{ podman_user }}"
+    sd_timer_OnCalendar: "Mon *-*-* 04:00:00"
     sd_timer_command: >-
-      /usr/bin/runuser -u {{ podman_user }} -- /usr/bin/env
+      /usr/bin/env
       HOME={{ podman_user_systemd_environment.HOME }}
       XDG_RUNTIME_DIR={{ podman_user_systemd_environment.XDG_RUNTIME_DIR }}
       DBUS_SESSION_BUS_ADDRESS={{ podman_user_systemd_environment.DBUS_SESSION_BUS_ADDRESS }}
       /usr/bin/podman auto-update
-    sd_timer_OnCalendar: "Mon *-*-* 04:00:00"

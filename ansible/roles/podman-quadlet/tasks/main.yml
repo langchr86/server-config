@@ -48,4 +48,4 @@
       /usr/bin/systemctl --user try-restart {{ item }}
     sd_timer_OnCalendar: "Mon *-*-* 04:00:00"
   loop: "{{ podman_quadlet_services }}"
-  when: periodic_restart
+  when: podman_quadlet_periodic_restart

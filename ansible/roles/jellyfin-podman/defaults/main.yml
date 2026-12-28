@@ -1,15 +1,12 @@
 ---
 
-jellyfin_podman_app_folder: /config/jellyfin
-jellyfin_podman_config_folder: "{{ jellyfin_podman_app_folder }}/config"
-jellyfin_podman_cache_folder: "{{ jellyfin_podman_app_folder }}/cache"
-jellyfin_podman_media_mounts:
-  - {source: "/share/Audios", destination: "/media/audios"}
-  - {source: "/share/Bilder", destination: "/media/images"}
-  - {source: "/share/Bücher", destination: "/media/books"}
-  - {source: "/share/Videos", destination: "/media/videos"}
-jellyfin_podman_devices:
+jellyfin_service_folder: "/config/jellyfin"
+jellyfin_config_folder: "{{ jellyfin_service_folder }}/config"
+jellyfin_cache_folder: "{{ jellyfin_service_folder }}/cache"
+jellyfin_media_mounts:
+  - {src: "/share/Audios", dest: "/media/audios"}
+  - {src: "/share/Bilder", dest: "/media/images"}
+  - {src: "/share/Bücher", dest: "/media/books"}
+  - {src: "/share/Videos", dest: "/media/videos"}
+jellyfin_devices:
   - "/dev/dri:/dev/dri"
-jellyfin_podman_auto_update: true
-jellyfin_podman_periodic_restart: false
-jellyfin_podman_auto_restart_if_failing: true
