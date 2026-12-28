@@ -1,5 +1,2 @@
 [Network]
 NetworkName=jellyfin_caddy_net
-
-[Install]
-WantedBy=default.target
