@@ -42,7 +42,7 @@
       XDG_RUNTIME_DIR: "{{ podman_user_runtime_dir }}"
       DBUS_SESSION_BUS_ADDRESS: "{{ podman_user_dbus_address }}"
 
-- name: Check whether subordinate UID mappings exist
+- name: Verify the Podman user has a subordinate UID mapping
   become: true
   ansible.builtin.command:
     argv:
@@ -51,19 +51,8 @@
       - "^{{ podman_user }}:"
       - /etc/subuid
   changed_when: false
-  failed_when: subordinate_uid_check.rc not in [0, 1]
-  register: subordinate_uid_check
 
-- name: Add subordinate UID mapping
-  become: true
-  ansible.builtin.lineinfile:
-    path: /etc/subuid
-    line: "{{ podman_user }}:{{ podman_subuid_start }}:{{ podman_subuid_count }}"
-    create: true
-    mode: "0644"
-  when: subordinate_uid_check.rc == 1
-
-- name: Check whether subordinate GID mappings exist
+- name: Verify the Podman user has a subordinate GID mapping
   become: true
   ansible.builtin.command:
     argv:
@@ -72,17 +61,6 @@
       - "^{{ podman_user }}:"
       - /etc/subgid
   changed_when: false
-  failed_when: subordinate_gid_check.rc not in [0, 1]
-  register: subordinate_gid_check
-
-- name: Add subordinate GID mapping
-  become: true
-  ansible.builtin.lineinfile:
-    path: /etc/subgid
-    line: "{{ podman_user }}:{{ podman_subuid_start }}:{{ podman_subuid_count }}"
-    create: true
-    mode: "0644"
-  when: subordinate_gid_check.rc == 1
 
 - name: Check rootless Podman lingering
   become: true
