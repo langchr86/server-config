@@ -49,10 +49,6 @@
             group: "users"
             write_list: "{{ main_user }}"
 
-    - role: podman
-      vars:
-        podman_auto_update: true
-
     - role: jellyfin-podman
       vars:
         jellyfin_podman_devices: []

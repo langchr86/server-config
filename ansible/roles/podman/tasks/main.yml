@@ -98,4 +98,3 @@
       DBUS_SESSION_BUS_ADDRESS={{ podman_user_systemd_environment.DBUS_SESSION_BUS_ADDRESS }}
       /usr/bin/podman auto-update
     sd_timer_OnCalendar: "Mon *-*-* 04:00:00"
-  when: podman_auto_update

@@ -25,3 +25,4 @@ Ansible
   This can be implemented by using: `mode: "u+rw,g+r"`.
   Specific roles (e.g. a docker service) are allowed to enforce specific permissions: `mode: "750"`.
   This helps to achieve idempotency.
+* Handlers should always be named as `snake_case`.

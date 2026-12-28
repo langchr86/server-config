@@ -1,9 +1,9 @@
 Rootless Podman Quadlets
 ========================
 
-`podman-quadlet` templates the Quadlet files supplied by a service role, reloads
-the user's systemd manager, and starts the requested user services. The host
-must use the `podman` role first to install and configure rootless Podman.
+`podman-quadlet` depends on the `podman` role, which installs and configures
+rootless Podman before Quadlet files are templated. It then reloads the user's
+systemd manager and starts the requested user services.
 
 Required variables:
 
@@ -15,7 +15,7 @@ Required variables:
 Optional lifecycle variables `auto_restart_if_failing`, `auto_update`, and
 `periodic_restart` default to false. When `auto_update` is true, the service's
 Quadlet must include `AutoUpdate=registry`. The shared Podman auto-update timer
-is configured by the `podman` role.
+is installed by the `podman` role.
 
 
 # TODO explain more about security

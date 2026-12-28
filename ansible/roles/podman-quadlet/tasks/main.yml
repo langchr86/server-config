@@ -20,15 +20,10 @@
     label: "{{ item.dest }}"
   no_log: true
   register: podman_quadlet_template_result
+  notify: reload_podman_user_systemd
 
-- name: Reload the rootless systemd manager
-  become: true
-  become_user: "{{ podman_user }}"
-  ansible.builtin.systemd_service:
-    scope: user
-    daemon_reload: true
-  environment: "{{ podman_user_systemd_environment }}"
-  when: podman_quadlet_template_result.changed
+- name: Run pending handlers before managing rootless Quadlet services
+  ansible.builtin.meta: flush_handlers
 
 - name: Ensure rootless Quadlet services are running
   become: true
