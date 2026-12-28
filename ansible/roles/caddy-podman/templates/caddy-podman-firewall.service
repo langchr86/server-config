@@ -1,0 +1,13 @@
+[Unit]
+Description=Forward public HTTP and HTTPS ports to rootless Caddy
+After=nftables.service
+Before=user@{{ podman_user_uid }}.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/usr/sbin/nft delete table inet caddy_podman
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/caddy-podman.nft
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+table inet caddy_podman {
+  chain prerouting {
+    type nat hook prerouting priority dstnat; policy accept;
+    tcp dport 80 redirect to :{{ caddy_podman_http_host_port }}
+    tcp dport 443 redirect to :{{ caddy_podman_https_host_port }}
+  }
+
+  chain input {
+    type filter hook input priority - 1; policy accept;
+    tcp dport { {{ caddy_podman_http_host_port }}, {{ caddy_podman_https_host_port }} } ct original proto-dst { 80, 443 } accept
+    tcp dport { {{ caddy_podman_http_host_port }}, {{ caddy_podman_https_host_port }} } drop
+  }
+}

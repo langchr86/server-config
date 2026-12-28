@@ -1,0 +1,30 @@
+---
+- Development:
+    - My Github Profile:
+        - icon: github-light.svg
+          href: https://github.com/langchr86
+          description: github.com/langchr86
+    - This setup is managed by Ansible:
+        - icon: github-light.svg
+          href: https://github.com/langchr86/server-config
+          description: github.com/langchr86/server-config
+
+- Lang Services:
+    - Lang Wiki:
+        - icon: si-markdown-#eeeeee
+          href: https://wiki.{{ domain }}
+    - Lang Fileshare:
+        - icon: mdi-cloud-download-outline-#eeeeee
+          href: https://fileshare.{{ domain }}
+    - Lang Gallery:
+        - icon: mdi-image-outline-#eeeeee
+          href: https://gallery.{{ domain }}
+    - Lang Tools:
+        - icon: mdi-tools-#eeeeee
+          href: https://tools.{{ domain }}
+
+- Local Access:
+    - Jellyfin:
+        - icon: jellyfin.svg
+          href: http://{{ ip_address_main }}:8096
+          description: {{ ip_address_main }}:8096

@@ -1,0 +1,71 @@
+---
+
+- name: Install nftables for Caddy port forwarding
+  become: true
+  ansible.builtin.package:
+    name: nftables
+
+- name: Create nftables configuration directory
+  become: true
+  ansible.builtin.file:
+    path: /etc/nftables.d
+    state: directory
+    mode: "0755"
+
+- name: Configure Caddy port forwarding firewall rules
+  become: true
+  ansible.builtin.template:
+    src: "templates/caddy-podman-firewall.nft"
+    dest: /etc/nftables.d/caddy-podman.nft
+    mode: "0644"
+  register: caddy_podman_firewall_rules
+
+- name: Install Caddy port forwarding firewall service
+  become: true
+  ansible.builtin.template:
+    src: "templates/caddy-podman-firewall.service"
+    dest: /etc/systemd/system/caddy-podman-firewall.service
+    mode: "0644"
+  register: caddy_podman_firewall_service
+
+- name: Enable Caddy port forwarding firewall rules
+  become: true
+  ansible.builtin.systemd_service:
+    name: caddy-podman-firewall.service
+    daemon_reload: "{{ caddy_podman_firewall_service.changed }}"
+    enabled: true
+    state: "{{ 'restarted' if caddy_podman_firewall_rules.changed or caddy_podman_firewall_service.changed else 'started' }}"
+
+- name: Create Caddy service directories
+  become: true
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0750"
+  loop:
+    - "{{ caddy_podman_service_folder }}"
+    - "{{ caddy_podman_config_folder }}"
+    - "{{ caddy_podman_data_folder }}"
+
+- name: Install Caddyfile
+  become: true
+  ansible.builtin.template:
+    src: "templates/Caddyfile"
+    dest: "{{ caddy_podman_service_folder }}/Caddyfile"
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0640"
+  register: config
+
+- name: Configure Caddy Quadlets
+  ansible.builtin.include_role:
+    name: podman-quadlet
+  vars:
+    podman_quadlet_templates:
+      - {src: "templates/caddy.container", dest: "caddy.container"}
+      - {src: "templates/homepage-caddy.network", dest: "homepage-caddy.network"}
+    podman_quadlet_services:
+      - caddy.service
+    podman_quadlet_force_restart: "{{ config.changed }}"

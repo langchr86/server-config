@@ -1,0 +1,7 @@
+dashboard.{{ domain }} dashboard.{{ domain2 }} {
+  reverse_proxy homepage:3000
+}
+
+media.{{ domain }} media.{{ domain2 }} {
+  reverse_proxy jellyfin:8096
+}

@@ -1,0 +1,4 @@
+---
+
+homepage_podman_service_folder: "/config/homepage"
+homepage_podman_storage_folder: "/share"

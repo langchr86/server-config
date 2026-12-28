@@ -56,7 +56,9 @@ Vagrant.configure("2") do |config|
   config.vm.define "podman" do |podman|
     podman.vm.hostname = "vm-podman"
     podman.vm.network "private_network", ip: "192.168.10.7"
-    podman.vm.network "forwarded_port", guest: 8096, host: 8097 # Jellyfin
+    podman.vm.network "forwarded_port", guest: 443,  host: 443      # Caddy HTTPS
+    podman.vm.network "forwarded_port", guest: 80,   host: 80       # Caddy HTTP
+    podman.vm.network "forwarded_port", guest: 8096, host: 8096     # Jellyfin
 
     podman.vm.provision "shell",
         inline: "/vagrant/vagrant-ansible.sh playbook_podman.yml",

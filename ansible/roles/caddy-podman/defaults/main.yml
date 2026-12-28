@@ -1,0 +1,7 @@
+---
+
+caddy_podman_service_folder: "/config/caddy"
+caddy_podman_config_folder: "{{ caddy_podman_service_folder }}/config"
+caddy_podman_data_folder: "{{ caddy_podman_service_folder }}/data"
+caddy_podman_http_host_port: 8080
+caddy_podman_https_host_port: 8443

@@ -1,0 +1,27 @@
+[Unit]
+Description=Homepage dashboard
+
+
+[Container]
+ContainerName=homepage
+Image=ghcr.io/gethomepage/homepage:v2.8.0
+
+UserNS=keep-id
+User={{ podman_user_uid }}:{{ podman_user_gid }}
+
+Volume={{ homepage_podman_service_folder }}:/app/config
+Volume={{ homepage_podman_storage_folder }}:/share:ro
+
+Environment=HOMEPAGE_ALLOWED_HOSTS=dashboard.{{ domain }},dashboard.{{ domain2 }}
+
+Network=homepage-caddy.network
+Network=jellyfin-homepage.network
+
+
+[Service]
+Restart=always
+RestartSec=5s
+
+
+[Install]
+WantedBy=default.target

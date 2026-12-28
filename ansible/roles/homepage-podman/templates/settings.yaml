@@ -1,0 +1,11 @@
+---
+title: "{{ hostname_main }}"
+theme: dark
+color: neutral
+
+base: "https://dashboard.{{ domain }}"
+
+headerStyle: boxedWidgets
+
+hideVersion: true
+disableUpdateCheck: true

@@ -49,3 +49,7 @@
     - role: jellyfin-podman
       vars:
         jellyfin_devices: []
+
+    - role: caddy-podman
+
+    - role: homepage-podman

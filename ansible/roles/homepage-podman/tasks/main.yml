@@ -1,0 +1,35 @@
+---
+
+- name: Create Homepage service directory
+  become: true
+  ansible.builtin.file:
+    path: "{{ homepage_podman_service_folder }}"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0750"
+
+- name: Configure Homepage service files
+  become: true
+  ansible.builtin.template:
+    src: "templates/{{ item }}"
+    dest: "{{ homepage_podman_service_folder }}/{{ item }}"
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0640"
+  loop:
+    - "bookmarks.yaml"
+    - "services.yaml"
+    - "settings.yaml"
+    - "widgets.yaml"
+  register: config
+
+- name: Configure Homepage Quadlet
+  ansible.builtin.include_role:
+    name: podman-quadlet
+  vars:
+    podman_quadlet_templates:
+      - {src: "templates/homepage.container", dest: "homepage.container"}
+    podman_quadlet_services:
+      - homepage.service
+    podman_quadlet_force_restart: "{{ config.changed }}"
