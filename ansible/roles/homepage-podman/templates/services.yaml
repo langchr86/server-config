@@ -12,6 +12,11 @@
           key: {{ '{{' }}HOMEPAGE_VAR_JELLYFIN_API_KEY{{ '}}' }}
           enableBlocks: true
           enableNowPlaying: false
+    - Lyrion:
+        icon: lyrion.svg
+        href: http://{{ ip_address_main }}:9000/
+        server: local-podman
+        container: lyrion
 
 - Admin:
     - Bitwarden:

@@ -12,6 +12,15 @@
         main_password: "{{ passwords.clang }}"
       no_log: true
 
+    - name: Read the main users group
+      ansible.builtin.getent:
+        database: group
+        key: "{{ main_group }}"
+
+    - name: Set main users group facts
+      ansible.builtin.set_fact:
+        main_group_gid: "{{ ansible_facts.getent_group[main_group][1] | int }}"
+
     - ansible.builtin.import_tasks: tasks/ubuntu_apt.yml
     - ansible.builtin.import_tasks: tasks/basic_setup.yml
 
@@ -52,6 +61,8 @@
 
     - role: bitwarden-podman
 
+    - role: lyrion-podman
+
     - role: caddy-podman
 
     - role: homepage-podman
@@ -67,3 +78,4 @@
             steps:
               - { name: "bitwarden", src: "/config/bitwarden", systemctl_pause: true, file_mode: "0600" }
               - { name: "jellyfin", src: "/config/jellyfin", systemctl_pause: true, opts: '--exclude="cache" --exclude="config/metadata"' }
+              - { name: "lyrion", src: "/config/lyrion", opts: '--exclude="config/cache"' }

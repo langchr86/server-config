@@ -1,0 +1,23 @@
+---
+
+- name: Create Lyrion service directories
+  become: true
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ main_group }}"
+    mode: "0750"
+  loop:
+    - "{{ lyrion_service_folder }}"
+    - "{{ lyrion_config_folder }}"
+    - "{{ lyrion_playlist_folder }}"
+
+- name: Configure Lyrion Quadlet
+  ansible.builtin.include_role:
+    name: podman-quadlet
+  vars:
+    podman_quadlet_templates:
+      - {src: "templates/lyrion.container", dest: "lyrion.container"}
+    podman_quadlet_services:
+      - lyrion.service

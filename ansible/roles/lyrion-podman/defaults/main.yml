@@ -1,0 +1,5 @@
+---
+
+lyrion_service_folder: "/config/lyrion"
+lyrion_config_folder: "{{ lyrion_service_folder }}/config"
+lyrion_playlist_folder: "{{ lyrion_service_folder }}/playlist"

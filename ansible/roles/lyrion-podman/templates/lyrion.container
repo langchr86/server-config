@@ -1,0 +1,31 @@
+[Unit]
+Description=Lyrion Music Server
+
+
+[Container]
+ContainerName=lyrion
+Image=docker.io/lmscommunity/lyrionmusicserver:9.1.1
+
+Volume=/etc/localtime:/etc/localtime:ro
+Volume={{ lyrion_config_folder }}:/config:rw
+Volume={{ lyrion_playlist_folder }}:/playlist:rw
+Volume=/share/Audios:/music:ro
+
+UserNS=keep-id
+User=0:0
+WorkingDir=/
+
+Environment=PUID={{ podman_user_uid }}
+Environment=PGID={{ main_group_gid }}
+Environment=EXTRA_ARGS=--advertiseaddr={{ ip_address_main }}
+
+Network=host
+
+
+[Service]
+Restart=always
+RestartSec=5s
+
+
+[Install]
+WantedBy=default.target
