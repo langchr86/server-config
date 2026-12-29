@@ -3,7 +3,7 @@
     - Jellyfin:
         icon: jellyfin.svg
         href: https://media.{{ domain }}
-        server: local-docker
+        server: local-podman
         container: jellyfin
         widget:
           type: jellyfin

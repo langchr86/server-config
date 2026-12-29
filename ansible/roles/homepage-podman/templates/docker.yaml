@@ -1,0 +1,4 @@
+---
+local-podman:
+  host: homepage-podman-api
+  port: 2375

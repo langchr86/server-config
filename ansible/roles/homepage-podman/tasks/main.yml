@@ -9,6 +9,16 @@
     group: "{{ podman_user_gid }}"
     mode: "0750"
 
+- name: Enable the rootless Podman API socket for the restricted proxy
+  become: true
+  become_user: "{{ podman_user }}"
+  ansible.builtin.systemd_service:
+    name: podman.socket
+    scope: user
+    enabled: true
+    state: started
+  environment: "{{ podman_user_systemd_environment }}"
+
 - name: Configure Homepage service files
   become: true
   ansible.builtin.template:
@@ -19,6 +29,7 @@
     mode: "0640"
   loop:
     - "bookmarks.yaml"
+    - "docker.yaml"
     - "services.yaml"
     - "settings.yaml"
     - "widgets.yaml"
@@ -29,7 +40,10 @@
     name: podman-quadlet
   vars:
     podman_quadlet_templates:
+      - {src: "templates/homepage-podman-api.container", dest: "homepage-podman-api.container"}
+      - {src: "templates/homepage-podman-api.network", dest: "homepage-podman-api.network"}
       - {src: "templates/homepage.container", dest: "homepage.container"}
     podman_quadlet_services:
+      - homepage-podman-api.service
       - homepage.service
     podman_quadlet_force_restart: "{{ config.changed }}"
