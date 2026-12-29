@@ -12,12 +12,13 @@ printf "************************************************************************
 {% for step in archive_job.steps %}
 
 FILE="{{ archive_job.dest }}/{{ step.name }}.tar.gz"
+SERVICE_NAME="{{ step.systemctl_service | default(step.name) }}"
 
 {% if step.systemctl_pause | default(false) %}
 SERVICE_WAS_ACTIVE=0
-if systemctl is-active --quiet "{{ step.name }}"; then
-  echo "systemctl stop {{ step.name }}"
-  systemctl stop "{{ step.name }}"
+if systemctl is-active --quiet "${SERVICE_NAME}"; then
+  echo "systemctl stop ${SERVICE_NAME}"
+  systemctl stop "${SERVICE_NAME}"
   SERVICE_WAS_ACTIVE=1
 fi
 {% endif %}
@@ -27,8 +28,8 @@ tar -zcvf "${FILE}" {{ step.opts | default('') }} "{{ step.src }}"
 
 {% if step.systemctl_pause | default(false) %}
 if [ "${SERVICE_WAS_ACTIVE}" -eq 1 ]; then
-  echo "systemctl start {{ step.name }}"
-  systemctl start "{{ step.name }}"
+  echo "systemctl start ${SERVICE_NAME}"
+  systemctl start "${SERVICE_NAME}"
 fi
 {% endif %}
 
