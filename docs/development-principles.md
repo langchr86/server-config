@@ -11,6 +11,12 @@ General
   Use the existing Ansible Vault workflow for secrets.
 
 
+Style
+-----
+
+* All files should use Linux line endings.
+
+
 Git
 ---
 
