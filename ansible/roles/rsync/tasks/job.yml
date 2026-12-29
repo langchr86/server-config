@@ -20,10 +20,22 @@
     mode: "755"
 
 - name: "Create jobs source folders (if no remote URL)"
-  become: true
+  become: true    # noqa: risky-file-permissions
   ansible.builtin.file:
     path: "{{ item.src }}"
     state: directory
+  when: item.src is not search(":")
+  with_items: "{{ job.steps }}"
+
+- name: "Check read access to source folders (if no remote URL)"
+  become: true
+  become_user: "{{ job.user | default(main_user) }}"
+  ansible.builtin.stat:
+    path: "{{ item.src }}"
+    get_checksum: false
+    get_mime: false
+  register: status
+  failed_when: not (result.stat.readable and result.stat.executable)
   when: item.src is not search(":")
   with_items: "{{ job.steps }}"
 
