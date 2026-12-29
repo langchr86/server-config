@@ -1,0 +1,23 @@
+---
+
+- name: Create Vaultwarden service directories
+  become: true
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0700"
+  loop:
+    - "{{ bitwarden_service_folder }}"
+    - "{{ bitwarden_data_folder }}"
+
+- name: Configure Vaultwarden Quadlets
+  ansible.builtin.include_role:
+    name: podman-quadlet
+  vars:
+    podman_quadlet_templates:
+      - {src: "templates/bitwarden.container", dest: "bitwarden.container"}
+      - {src: "templates/bitwarden-caddy.network", dest: "bitwarden-caddy.network"}
+    podman_quadlet_services:
+      - bitwarden.service

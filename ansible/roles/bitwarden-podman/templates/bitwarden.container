@@ -1,0 +1,31 @@
+[Unit]
+Description=Vaultwarden password manager
+
+
+[Container]
+ContainerName=bitwarden
+Image=ghcr.io/dani-garcia/vaultwarden:1.37.5
+
+UserNS=keep-id
+User={{ podman_user_uid }}:{{ podman_user_gid }}
+
+Volume={{ bitwarden_data_folder }}:/data
+
+Environment=DOMAIN=https://bitwarden.{{ domain }}
+Environment=ROCKET_PORT=6080
+Environment=WEBSOCKET_ENABLED=true
+Environment=SIGNUPS_ALLOWED=false
+Environment=ADMIN_TOKEN={{ passwords.bw_admin_token | argon2id_hash(passwords.bw_admin_token_hash_salt) }}
+
+PublishPort=6080:6080/tcp
+
+Network=bitwarden-caddy.network
+
+
+[Service]
+Restart=always
+RestartSec=5s
+
+
+[Install]
+WantedBy=default.target

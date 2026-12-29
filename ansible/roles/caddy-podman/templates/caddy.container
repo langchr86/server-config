@@ -18,6 +18,7 @@ PublishPort={{ caddy_podman_https_host_port }}:443/tcp
 
 Network=jellyfin-caddy.network
 Network=homepage-caddy.network
+Network=bitwarden-caddy.network
 
 
 [Service]

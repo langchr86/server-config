@@ -24,6 +24,10 @@
           href: https://tools.{{ domain }}
 
 - Local Access:
+    - Vaultwarden Admin:
+        - icon: bitwarden.svg
+          href: http://{{ ip_address_main }}:6080/admin
+          description: {{ ip_address_main }}:6080/admin
     - Jellyfin:
         - icon: jellyfin.svg
           href: http://{{ ip_address_main }}:8096

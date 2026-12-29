@@ -5,3 +5,20 @@ dashboard.{{ domain }} dashboard.{{ domain2 }} {
 media.{{ domain }} media.{{ domain2 }} {
   reverse_proxy jellyfin:8096
 }
+
+bitwarden.{{ domain }}:443 bitwarden.{{ domain2 }}:443 {
+  # this setting may have compatibility issues with some browsers (e.g., attachment downloading on Firefox)
+  encode gzip
+
+  # allow access to the admin interface only from local networks
+  @insecureadmin {
+    path /admin*
+    not remote_ip private_ranges
+  }
+  redir @insecureadmin /
+
+  reverse_proxy bitwarden:6080 {
+    # use true remote IP, so that vaultwarden can put this in the log, so that fail2ban can ban the correct IP.
+    header_up X-Real-IP {remote_host}
+  }
+}

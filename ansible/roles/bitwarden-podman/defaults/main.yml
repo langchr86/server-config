@@ -1,0 +1,4 @@
+---
+
+bitwarden_service_folder: "/config/bitwarden"
+bitwarden_data_folder: "{{ bitwarden_service_folder }}/data"

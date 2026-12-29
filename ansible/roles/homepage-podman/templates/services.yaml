@@ -12,3 +12,10 @@
           key: {{ '{{' }}HOMEPAGE_VAR_JELLYFIN_API_KEY{{ '}}' }}
           enableBlocks: true
           enableNowPlaying: false
+
+- Admin:
+    - Bitwarden:
+        icon: bitwarden.svg
+        href: https://bitwarden.{{ domain }}
+        server: local-podman
+        container: bitwarden
