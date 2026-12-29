@@ -55,3 +55,15 @@
     - role: caddy-podman
 
     - role: homepage-podman
+
+    - role: archive
+      vars:
+        archive_jobs:
+          - name: "backup-config-{{ hostname_main }}"
+            user: "{{ podman_user }}"
+            group: "{{ podman_user_gid }}"
+            dest: "/share/backups/{{ hostname_main }}/config/"
+            timer_OnCalendar: "*-*-* 03:30:00"
+            steps:
+              - { name: "bitwarden", src: "/config/bitwarden", systemctl_pause: true, file_mode: "0600" }
+              - { name: "jellyfin", src: "/config/jellyfin", systemctl_pause: true, opts: '--exclude="cache" --exclude="config/metadata"' }
