@@ -9,6 +9,21 @@ printf "************************************************************************
 {% endif %}
 
 
+# define custom systemctl_command function which works correctly for root and rootless
+if [[ "$(id -u)" -eq 0 ]]; then
+  systemctl_command() {
+    /usr/bin/systemctl "$@"
+  }
+else
+  export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+  export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=${XDG_RUNTIME_DIR}/bus}"
+  export HOME="${HOME:-$(getent passwd "$(id -u)" | cut -d: -f6)}"
+  systemctl_command() {
+    /usr/bin/systemctl --user "$@"
+  }
+fi
+
+
 {% for step in archive_job.steps %}
 
 FILE="{{ archive_job.dest }}/{{ step.name }}.tar.gz"
@@ -16,10 +31,11 @@ SERVICE_NAME="{{ step.systemctl_service | default(step.name) }}"
 
 {% if step.systemctl_pause | default(false) %}
 SERVICE_WAS_ACTIVE=0
-if systemctl is-active --quiet "${SERVICE_NAME}"; then
-  echo "systemctl stop ${SERVICE_NAME}"
-  systemctl stop "${SERVICE_NAME}"
+
+if systemctl_command is-active --quiet "${SERVICE_NAME}"; then
   SERVICE_WAS_ACTIVE=1
+  echo "systemctl stop ${SERVICE_NAME}"
+  systemctl_command stop "${SERVICE_NAME}"
 fi
 {% endif %}
 
@@ -29,7 +45,7 @@ tar -zcvf "${FILE}" {{ step.opts | default('') }} "{{ step.src }}"
 {% if step.systemctl_pause | default(false) %}
 if [ "${SERVICE_WAS_ACTIVE}" -eq 1 ]; then
   echo "systemctl start ${SERVICE_NAME}"
-  systemctl start "${SERVICE_NAME}"
+  systemctl_command start "${SERVICE_NAME}"
 fi
 {% endif %}
 
