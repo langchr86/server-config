@@ -50,8 +50,8 @@ fi
 {% endif %}
 
 echo "make accessible for '{{ main_group }}' group '${FILE}'"
-chmod 644 "${FILE}"
-chown {{ archive_job.user }}:{{ main_group }} "${FILE}"
+chmod {{ step.file_mode | default('0640') }} "${FILE}"
+chown {{ archive_job.user | default(main_user) }}:{{ main_group }} "${FILE}"
 
 printf "************************************************************************************\n\n"
 
