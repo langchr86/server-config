@@ -51,7 +51,7 @@ fi
 
 echo "make accessible for '{{ main_group }}' group '${FILE}'"
 chmod {{ step.file_mode | default('0640') }} "${FILE}"
-chown {{ archive_job.user | default(main_user) }}:{{ main_group }} "${FILE}"
+chown {{ archive_job.user | default(main_user) }}:{{ archive_job.group | default(main_group) }} "${FILE}"
 
 printf "************************************************************************************\n\n"
 

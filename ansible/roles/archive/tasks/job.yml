@@ -24,8 +24,6 @@
   ansible.builtin.file:
     path: "{{ item.src }}"
     state: directory
-    mode: "u+rw,g+r"
-    group: "{{ main_group }}"
   with_items: "{{ archive_job.steps }}"
 
 - name: "Create jobs destination folder"
@@ -33,5 +31,6 @@
   ansible.builtin.file:
     path: "{{ archive_job.dest }}"
     state: directory
-    mode: "u+rw,g+r"
-    group: "{{ main_group }}"
+    mode: "u+rw"
+    owner: "{{ archive_job.user | default(main_user) }}"
+    group: "{{ archive_job.group | default(main_group) }}"
