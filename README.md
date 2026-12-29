@@ -8,6 +8,16 @@ Configuration of my private server infrastructure.
 Completely managed by ansible and containers.
 
 
+Things to test
+--------------
+
+Which user is run in the container?
+What happens with file writes in the container?
+Should we introduce a podman user which cannot write to /share etc.?
+Should we restrict containers and networks even more?
+How to see podman containers in homepage dashboard?
+
+
 
 Overview
 --------
@@ -93,6 +103,7 @@ The following steps are done to limit the surface for cyber-attacks:
   This should only show `443/tcp` (https) and `8089/tcp` (FRITZ!Box TR-069).
 * Disable dangerous things on the router: [router.md](/docs/router.md).
 * Register only a wildcard certificate on the DNS.
+* Most services run in a rootless Podman container with separate Podman user.
 
 
 
