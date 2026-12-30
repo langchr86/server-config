@@ -35,6 +35,17 @@
     - "widgets.yaml"
   register: config
 
+- name: Prepare environment file. Only if no file exists, because some content needs to be added manually.
+  become: true
+  ansible.builtin.template:
+    src: "homepage.env"
+    dest: "{{ homepage_service_folder }}/"
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0600"
+    force: false
+  no_log: true
+
 - name: Configure Homepage Quadlet
   ansible.builtin.include_role:
     name: podman-quadlet

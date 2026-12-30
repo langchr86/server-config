@@ -1,0 +1,7 @@
+---
+
+adguard_service_folder: "/config/adguard"
+adguard_config_folder: "{{ adguard_service_folder }}/conf"
+adguard_work_folder: "{{ adguard_service_folder }}/work"
+adguard_dns_host_port: 8053
+adguard_password: ""

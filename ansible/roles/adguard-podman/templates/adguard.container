@@ -1,0 +1,19 @@
+{% include 'podman-quadlet-base.container' %}
+
+
+[Unit]
+Description=AdGuard Home
+
+
+[Container]
+ContainerName=adguard
+Image=docker.io/adguard/adguardhome:v1.0.1
+
+Volume={{ adguard_config_folder }}:/opt/adguardhome/conf/
+Volume={{ adguard_work_folder }}:/opt/adguardhome/work/
+
+PublishPort={{ adguard_dns_host_port }}:53/tcp
+PublishPort={{ adguard_dns_host_port }}:53/udp
+PublishPort=3000:3000/tcp
+
+Network=adguard-homepage.network

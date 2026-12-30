@@ -1,0 +1,70 @@
+---
+
+- name: Check mandatory AdGuard variables
+  ansible.builtin.assert:
+    that:
+      - adguard_password is defined
+      - adguard_password | length > 0
+
+- name: Install htpasswd for password hash generation
+  become: true
+  ansible.builtin.package:
+    name: apache2-utils
+
+- name: Create AdGuard service directories
+  become: true
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0700"
+  loop:
+    - "{{ adguard_service_folder }}"
+    - "{{ adguard_config_folder }}"
+    - "{{ adguard_work_folder }}"
+
+- name: Prepare configuration template (only if no file exists)
+  become: true
+  ansible.builtin.template:
+    src: "templates/AdGuardHome.yaml"
+    dest: "{{ adguard_config_folder }}"
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0600"
+    force: false
+  notify:
+    - generate_adguard_admin_password_hash
+    - update_adguard_admin_password
+
+- name: Ensure systemd-resolved configuration directory exists
+  become: true
+  ansible.builtin.file:
+    path: "/etc/systemd/resolved.conf.d"
+    state: directory
+    owner: "root"
+    group: "root"
+    mode: "0755"
+
+- name: Ensure systemd-resolved DNSStubListener is not listening on port 53
+  become: true
+  ansible.builtin.copy:
+    src: "resolved-adguardhome.conf"
+    dest: "/etc/systemd/resolved.conf.d/adguardhome.conf"
+    owner: "root"
+    group: "root"
+    mode: "0600"
+  notify: restart_systemd_resolved
+
+- ansible.builtin.meta: flush_handlers
+
+- name: Configure AdGuard Quadlets
+  ansible.builtin.include_role:
+    name: podman-quadlet
+  vars:
+    podman_quadlet_main_service: "adguard"
+    podman_quadlet_templates:
+      - "adguard.container"
+      - "adguard-homepage.network"
+    podman_quadlet_forwarded_ports:
+      - { outside: "53", inside: "{{ adguard_dns_host_port }}" }

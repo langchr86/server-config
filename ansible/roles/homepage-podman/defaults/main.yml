@@ -2,3 +2,6 @@
 
 homepage_service_folder: "/config/homepage"
 homepage_storage_folder: "/share"
+
+homepage_adguard_user: ""
+homepage_adguard_password: ""

@@ -67,10 +67,16 @@
     - role: bitwarden-podman
     - role: lyrion-podman
     - role: homeassistant-podman
+    - role: adguard-podman
+      vars:
+        adguard_password: "{{ main_password }}"
 
     - role: caddy-podman
 
     - role: homepage-podman
+      vars:
+        homepage_adguard_user: "{{ podman_user }}"
+        homepage_adguard_password: "{{ main_password }}"
 
     - role: archive
       vars:
@@ -81,6 +87,7 @@
             dest: "/share/backups/{{ hostname_main }}/config/"
             timer_OnCalendar: "*-*-* 03:30:00"
             steps:
+              - { name: "adguard", src: "/config/adguard", systemctl_pause: true, file_mode: "0600" }
               - { name: "bitwarden", src: "/config/bitwarden", systemctl_pause: true, file_mode: "0600" }
               - { name: "homeassistant", src: "/config/homeassistant", opts: '--exclude="home-assistant_v2.db*"' }
               - { name: "jellyfin", src: "/config/jellyfin", systemctl_pause: true, opts: '--exclude="cache" --exclude="config/metadata"' }

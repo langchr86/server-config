@@ -19,6 +19,18 @@
         server: local-podman
         container: lyrion
 
+- Network:
+    - AdGuard:
+        icon: adguard-home.svg
+        href: http://{{ ip_address_main }}:3000/
+        server: local-podman
+        container: adguard
+        widget:
+          type: adguard
+          url: http://adguard:3000/
+          username: {{ '{{' }}HOMEPAGE_VAR_ADGUARD_USER{{ '}}' }}
+          password: {{ '{{' }}HOMEPAGE_VAR_ADGUARD_PASSWORD{{ '}}' }}
+
 - Admin:
     - Bitwarden:
         icon: bitwarden.svg

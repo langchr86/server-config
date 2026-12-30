@@ -12,8 +12,10 @@ Image=ghcr.io/gethomepage/homepage:v2.8.0
 Volume={{ homepage_service_folder }}:/app/config
 Volume={{ homepage_storage_folder }}:/share:ro
 
+EnvironmentFile={{ homepage_service_folder }}/homepage.env
 Environment=HOMEPAGE_ALLOWED_HOSTS=dashboard.{{ domain }},dashboard.{{ domain2 }}
 
+Network=adguard-homepage.network
 Network=homepage-caddy.network
 Network=homepage-podman-api.network
 Network=jellyfin-homepage.network
