@@ -1,41 +1,5 @@
 ---
 
-- name: Install nftables for Caddy port forwarding
-  become: true
-  ansible.builtin.package:
-    name: nftables
-
-- name: Create nftables configuration directory
-  become: true
-  ansible.builtin.file:
-    path: /etc/nftables.d
-    state: directory
-    mode: "0755"
-
-- name: Configure Caddy port forwarding firewall rules
-  become: true
-  ansible.builtin.template:
-    src: "templates/caddy-podman-firewall.nft"
-    dest: /etc/nftables.d/caddy-podman.nft
-    mode: "0644"
-  register: caddy_firewall_rules
-
-- name: Install Caddy port forwarding firewall service
-  become: true
-  ansible.builtin.template:
-    src: "templates/caddy-podman-firewall.service"
-    dest: /etc/systemd/system/caddy-podman-firewall.service
-    mode: "0644"
-  register: caddy_firewall_service
-
-- name: Enable Caddy port forwarding firewall rules
-  become: true
-  ansible.builtin.systemd_service:
-    name: caddy-podman-firewall.service
-    daemon_reload: "{{ caddy_firewall_service.changed }}"
-    enabled: true
-    state: "{{ 'restarted' if caddy_firewall_rules.changed or caddy_firewall_service.changed else 'started' }}"
-
 - name: Create Caddy service directories
   become: true
   ansible.builtin.file:
@@ -67,4 +31,7 @@
     podman_quadlet_templates:
       - "caddy.container"
       - "homepage-caddy.network"
+    podman_quadlet_forwarded_ports:
+      - { outside: "80", inside: "{{ caddy_http_host_port }}" }
+      - { outside: "443", inside: "{{ caddy_https_host_port }}" }
     podman_quadlet_force_restart: "{{ config.changed }}"

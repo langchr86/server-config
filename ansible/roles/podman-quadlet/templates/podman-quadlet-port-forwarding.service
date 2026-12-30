@@ -1,0 +1,13 @@
+[Unit]
+Description=Forward ports to rootless {{ podman_quadlet_main_service }}
+After=nftables.service
+Before=user@{{ podman_user_uid }}.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/usr/sbin/nft delete table inet {{ podman_quadlet_main_service }}-port-forwarding
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/{{ podman_quadlet_main_service }}-port-forwarding.nft
+
+[Install]
+WantedBy=multi-user.target

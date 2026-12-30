@@ -56,3 +56,6 @@
       /usr/bin/systemctl --user try-restart {{ podman_quadlet_main_service }}.service
     sd_timer_OnCalendar: "Mon *-*-* 04:00:00"
   when: podman_quadlet_periodic_restart
+
+- ansible.builtin.include_tasks: tasks/port-forwarding.yml
+  when: podman_quadlet_forwarded_ports | length > 0

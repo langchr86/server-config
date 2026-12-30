@@ -3,5 +3,6 @@
 podman_quadlet_main_service: ""
 podman_quadlet_services: [ "{{ podman_quadlet_main_service }}" ]
 podman_quadlet_templates: []
+podman_quadlet_forwarded_ports: []
 podman_quadlet_force_restart: false
 podman_quadlet_periodic_restart: false

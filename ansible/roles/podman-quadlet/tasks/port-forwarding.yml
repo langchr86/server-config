@@ -1,0 +1,38 @@
+---
+
+- name: Check mandatory Podman Quadlet variables
+  ansible.builtin.assert:
+    that:
+      - podman_quadlet_main_service is defined
+      - podman_quadlet_forwarded_ports | length > 0
+
+- name: Create nftables configuration directory
+  become: true
+  ansible.builtin.file:
+    path: /etc/nftables.d
+    state: directory
+    mode: "0755"
+
+- name: Configure port forwarding firewall rules for {{ podman_quadlet_main_service }}
+  become: true
+  ansible.builtin.template:
+    src: "templates/podman-quadlet-port-forwarding.nft"
+    dest: "/etc/nftables.d/{{ podman_quadlet_main_service }}-port-forwarding.nft"
+    mode: "0644"
+  register: port_forwarding_rules
+
+- name: Install port forwarding firewall service for {{ podman_quadlet_main_service }}
+  become: true
+  ansible.builtin.template:
+    src: "templates/podman-quadlet-port-forwarding.service"
+    dest: "/etc/systemd/system/{{ podman_quadlet_main_service }}-port-forwarding.service"
+    mode: "0644"
+  register: port_forwarding_service
+
+- name: Enable port forwarding firewall service for {{ podman_quadlet_main_service }}
+  become: true
+  ansible.builtin.systemd_service:
+    name: "{{ podman_quadlet_main_service }}-port-forwarding.service"
+    daemon_reload: "{{ port_forwarding_service.changed }}"
+    enabled: true
+    state: "{{ 'restarted' if port_forwarding_rules.changed or port_forwarding_service.changed else 'started' }}"

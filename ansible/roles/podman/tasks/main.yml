@@ -15,6 +15,11 @@
       - fuse-overlayfs
       - acl
 
+- name: Install nftables for Podman quadlet port forwarding
+  become: true
+  ansible.builtin.package:
+    name: nftables
+
 - name: Read the Podman service account
   ansible.builtin.getent:
     database: passwd

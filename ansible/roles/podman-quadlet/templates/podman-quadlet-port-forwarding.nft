@@ -1,0 +1,18 @@
+table inet {{ podman_quadlet_main_service }}-port-forwarding {
+  chain prerouting {
+    type nat hook prerouting priority dstnat; policy accept;
+
+{% for forwarding in podman_quadlet_forwarded_ports %}
+    tcp dport {{ forwarding.outside }} redirect to :{{ forwarding.inside }}
+{% endfor %}
+  }
+
+  chain input {
+    type filter hook input priority -1; policy accept;
+
+{% for forwarding in podman_quadlet_forwarded_ports %}
+    tcp dport {{ forwarding.inside }} ct original proto-dst {{ forwarding.outside }} accept
+    tcp dport {{ forwarding.inside }} drop
+{% endfor %}
+  }
+}
