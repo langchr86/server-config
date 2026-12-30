@@ -12,12 +12,12 @@ Image=docker.io/caddy:2.11.9
 UserNS=keep-id
 User={{ podman_user_uid }}:{{ podman_user_gid }}
 
-Volume={{ caddy_podman_config_folder }}:/config
-Volume={{ caddy_podman_data_folder }}:/data
-Volume={{ caddy_podman_service_folder }}/Caddyfile:/etc/caddy/Caddyfile:ro
+Volume={{ caddy_config_folder }}:/config
+Volume={{ caddy_data_folder }}:/data
+Volume={{ caddy_service_folder }}/Caddyfile:/etc/caddy/Caddyfile:ro
 
-PublishPort={{ caddy_podman_http_host_port }}:80/tcp
-PublishPort={{ caddy_podman_https_host_port }}:443/tcp
+PublishPort={{ caddy_http_host_port }}:80/tcp
+PublishPort={{ caddy_https_host_port }}:443/tcp
 
 Network=bitwarden-caddy.network
 Network=homeassistant-caddy.network

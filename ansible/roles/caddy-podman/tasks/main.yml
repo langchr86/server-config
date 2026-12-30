@@ -18,7 +18,7 @@
     src: "templates/caddy-podman-firewall.nft"
     dest: /etc/nftables.d/caddy-podman.nft
     mode: "0644"
-  register: caddy_podman_firewall_rules
+  register: caddy_firewall_rules
 
 - name: Install Caddy port forwarding firewall service
   become: true
@@ -26,15 +26,15 @@
     src: "templates/caddy-podman-firewall.service"
     dest: /etc/systemd/system/caddy-podman-firewall.service
     mode: "0644"
-  register: caddy_podman_firewall_service
+  register: caddy_firewall_service
 
 - name: Enable Caddy port forwarding firewall rules
   become: true
   ansible.builtin.systemd_service:
     name: caddy-podman-firewall.service
-    daemon_reload: "{{ caddy_podman_firewall_service.changed }}"
+    daemon_reload: "{{ caddy_firewall_service.changed }}"
     enabled: true
-    state: "{{ 'restarted' if caddy_podman_firewall_rules.changed or caddy_podman_firewall_service.changed else 'started' }}"
+    state: "{{ 'restarted' if caddy_firewall_rules.changed or caddy_firewall_service.changed else 'started' }}"
 
 - name: Create Caddy service directories
   become: true
@@ -45,15 +45,15 @@
     group: "{{ podman_user_gid }}"
     mode: "0750"
   loop:
-    - "{{ caddy_podman_service_folder }}"
-    - "{{ caddy_podman_config_folder }}"
-    - "{{ caddy_podman_data_folder }}"
+    - "{{ caddy_service_folder }}"
+    - "{{ caddy_config_folder }}"
+    - "{{ caddy_data_folder }}"
 
 - name: Install Caddyfile
   become: true
   ansible.builtin.template:
     src: "templates/Caddyfile"
-    dest: "{{ caddy_podman_service_folder }}/Caddyfile"
+    dest: "{{ caddy_service_folder }}/Caddyfile"
     owner: "{{ podman_user }}"
     group: "{{ podman_user_gid }}"
     mode: "0640"
