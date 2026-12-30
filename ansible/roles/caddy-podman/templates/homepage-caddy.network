@@ -1,2 +1,3 @@
 [Network]
 NetworkName=homepage_caddy_net
+Internal=true

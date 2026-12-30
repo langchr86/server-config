@@ -1,2 +1,3 @@
 [Network]
 NetworkName=jellyfin_homepage_net
+Internal=true

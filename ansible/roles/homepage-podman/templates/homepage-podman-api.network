@@ -1,2 +1,3 @@
 [Network]
 NetworkName=homepage_podman_api_net
+Internal=true

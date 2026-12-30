@@ -1,2 +1,3 @@
 [Network]
 NetworkName=bitwarden_caddy_net
+Internal=true
