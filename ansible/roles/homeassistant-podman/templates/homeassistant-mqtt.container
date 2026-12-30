@@ -1,16 +1,8 @@
+{% include 'podman-quadlet-base.container' %}
+
+
 [Unit]
 Description=HomeAssistant Mosquitto MQTT broker
-StartLimitIntervalSec=10min
-StartLimitBurst=10
-
-
-[Service]
-Restart=always
-RestartSec=30s
-
-
-[Install]
-WantedBy=default.target
 
 
 [Container]

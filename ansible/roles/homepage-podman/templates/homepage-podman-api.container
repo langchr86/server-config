@@ -1,3 +1,6 @@
+{% include 'podman-quadlet-base.container' %}
+
+
 [Unit]
 Description=Read-only Podman API proxy for Homepage
 
@@ -18,12 +21,3 @@ Environment=POST=0
 
 Network=homepage-podman-api.network
 NetworkAlias=homepage-podman-api
-
-
-[Service]
-Restart=always
-RestartSec=5s
-
-
-[Install]
-WantedBy=default.target

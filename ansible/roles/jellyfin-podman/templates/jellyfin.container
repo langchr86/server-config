@@ -1,5 +1,12 @@
+{% include 'podman-quadlet-base.container' %}
+
+
 [Unit]
 Description=Jellyfin media server
+
+
+[Service]
+TimeoutStartSec=15min
 
 
 [Container]
@@ -9,7 +16,6 @@ AutoUpdate=registry
 
 UserNS=keep-id
 User={{ podman_user_uid }}:{{ podman_user_gid }}
-
 
 Volume=/etc/localtime:/etc/localtime:ro
 Volume={{ jellyfin_config_folder }}:/config
@@ -33,13 +39,3 @@ GroupAdd=keep-groups
 
 Network=jellyfin-caddy.network
 Network=jellyfin-homepage.network
-
-
-[Service]
-TimeoutStartSec=15min
-Restart=always
-RestartSec=5s
-
-
-[Install]
-WantedBy=default.target

@@ -1,3 +1,6 @@
+{% include 'podman-quadlet-base.container' %}
+
+
 [Unit]
 Description=Lyrion Music Server
 
@@ -20,12 +23,3 @@ Environment=PGID={{ main_group_gid }}
 Environment=EXTRA_ARGS=--advertiseaddr={{ ip_address_main }}
 
 Network=host
-
-
-[Service]
-Restart=always
-RestartSec=5s
-
-
-[Install]
-WantedBy=default.target

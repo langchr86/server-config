@@ -1,3 +1,6 @@
+{% include 'podman-quadlet-base.container' %}
+
+
 [Unit]
 Description=Vaultwarden password manager
 
@@ -20,12 +23,3 @@ Environment=ADMIN_TOKEN={{ passwords.bw_admin_token | argon2id_hash(passwords.bw
 PublishPort=6080:6080/tcp
 
 Network=bitwarden-caddy.network
-
-
-[Service]
-Restart=always
-RestartSec=5s
-
-
-[Install]
-WantedBy=default.target

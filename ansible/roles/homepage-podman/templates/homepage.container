@@ -1,3 +1,6 @@
+{% include 'podman-quadlet-base.container' %}
+
+
 [Unit]
 Description=Homepage dashboard
 
@@ -17,12 +20,3 @@ Environment=HOMEPAGE_ALLOWED_HOSTS=dashboard.{{ domain }},dashboard.{{ domain2 }
 Network=homepage-caddy.network
 Network=jellyfin-homepage.network
 Network=homepage-podman-api.network
-
-
-[Service]
-Restart=always
-RestartSec=5s
-
-
-[Install]
-WantedBy=default.target
