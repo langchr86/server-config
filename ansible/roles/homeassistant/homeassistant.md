@@ -10,7 +10,11 @@ Access: `<ip_address_main>:8123` with your web browser and complete the setup wi
 To allow access via the Caddy reverse-proxy we need to configure it.
 Go to: `Config` -> `System` -> `Network` -> `HTTP-Server` -> `Reverse-Proxy`
 First enable `trust X-Forwarded-For`.
-Then we need to add the IP range of the container network as trusted proxy: `172.0.0.0/8`.
+Then we need to add the following IP ranges of the container network as trusted proxy:
+
+* `172.16.0.0/12`
+* `10.0.0.0/8`
+
 Now save and restart.
 
 Next we need to install the `MQTT` integration.
