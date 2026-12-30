@@ -1,0 +1,4 @@
+---
+homeassistant_service_folder: "/config/homeassistant"
+homeassistant_packages_folder: "{{ homeassistant_service_folder }}/packages"
+homeassistant_storage_folder: "/share"

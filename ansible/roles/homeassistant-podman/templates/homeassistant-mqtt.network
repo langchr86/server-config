@@ -1,0 +1,3 @@
+[Network]
+NetworkName=homeassistant_mqtt_net
+Internal=true

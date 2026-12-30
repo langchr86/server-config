@@ -24,3 +24,8 @@
         href: https://bitwarden.{{ domain }}
         server: local-podman
         container: bitwarden
+    - Home Assistant:
+        icon: home-assistant.svg
+        href: https://home.{{ domain }}
+        server: local-podman
+        container: homeassistant

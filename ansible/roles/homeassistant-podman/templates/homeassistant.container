@@ -1,0 +1,35 @@
+[Unit]
+Description=Home Assistant
+Requires=homeassistant-mqtt.service
+After=homeassistant-mqtt.service
+StartLimitIntervalSec=10min
+StartLimitBurst=10
+
+
+[Service]
+Restart=always
+RestartSec=30s
+
+
+[Install]
+WantedBy=default.target
+
+
+[Container]
+ContainerName=homeassistant
+Image=ghcr.io/home-assistant/home-assistant:latest
+
+UserNS=keep-id
+User={{ podman_user_uid }}:{{ podman_user_gid }}
+
+Volume=/etc/localtime:/etc/localtime:ro
+Volume={{ homeassistant_service_folder }}:/config
+Volume={{ homeassistant_storage_folder }}:/share:ro
+
+Environment=SETUP_PORT=8123
+
+PublishPort=8123:8123/tcp
+PublishPort=5683:5683/udp
+
+Network=homeassistant-caddy.network
+Network=homeassistant-mqtt.network

@@ -28,6 +28,10 @@
         - icon: bitwarden.svg
           href: http://{{ ip_address_main }}:6080/admin
           description: {{ ip_address_main }}:6080/admin
+    - Home Assistant:
+        - icon: home-assistant.svg
+          href: http://{{ ip_address_main }}:8123
+          description: {{ ip_address_main }}:8123
     - Jellyfin:
         - icon: jellyfin.svg
           href: http://{{ ip_address_main }}:8096

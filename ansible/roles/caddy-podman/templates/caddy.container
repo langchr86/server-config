@@ -16,9 +16,10 @@ Volume={{ caddy_podman_service_folder }}/Caddyfile:/etc/caddy/Caddyfile:ro
 PublishPort={{ caddy_podman_http_host_port }}:80/tcp
 PublishPort={{ caddy_podman_https_host_port }}:443/tcp
 
-Network=jellyfin-caddy.network
-Network=homepage-caddy.network
 Network=bitwarden-caddy.network
+Network=homeassistant-caddy.network
+Network=homepage-caddy.network
+Network=jellyfin-caddy.network
 
 
 [Service]

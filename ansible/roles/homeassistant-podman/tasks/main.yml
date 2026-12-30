@@ -1,0 +1,86 @@
+---
+
+- name: Create HomeAssistant service directories
+  become: true
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0750"
+  loop:
+    - "{{ homeassistant_service_folder }}"
+    - "{{ homeassistant_packages_folder }}"
+
+- name: Create core config file
+  become: true
+  ansible.builtin.copy:
+    src: "files/configuration.yaml"
+    dest: "{{ homeassistant_service_folder }}"
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0600"
+  register: core_config
+
+- name: Create empty specific config files if they do not exist
+  ansible.builtin.include_tasks: tasks/ensure_file_exists.yml
+  vars:
+    file_path: "{{ homeassistant_service_folder }}/{{ item }}"
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    file_mode: "0600"
+  with_items:
+    - "automations.yaml"
+    - "scenes.yaml"
+    - "scripts.yaml"
+  register: specific_configs
+
+- name: Create package config files
+  become: true
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ homeassistant_packages_folder }}"
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0600"
+  with_items:
+    - "files/packages/lang_gpu.yaml"
+    - "files/packages/mystrom.yaml"
+    - "files/packages/robots.yaml"
+    - "files/packages/symogen24.yaml"
+    - "files/packages/wpl17ics.yaml"
+  register: packages
+
+- name: Create Mosquitto config file
+  become: true
+  ansible.builtin.copy:
+    src: "files/mosquitto.conf"
+    dest: "{{ homeassistant_service_folder }}"
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0644"
+  register: mqtt_config
+
+- name: Install Mosquitto entrypoint script
+  become: true
+  ansible.builtin.copy:
+    src: "files/mosquitto-entrypoint.sh"
+    dest: "{{ homeassistant_service_folder }}"
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user_gid }}"
+    mode: "0755"
+  register: mosquitto_entrypoint
+
+- name: Configure Home Assistant and Mosquitto Quadlets
+  ansible.builtin.include_role:
+    name: podman-quadlet
+  vars:
+    podman_quadlet_templates:
+      - {src: "templates/homeassistant-caddy.network", dest: "homeassistant-caddy.network"}
+      - {src: "templates/homeassistant-mqtt.container", dest: "homeassistant-mqtt.container"}
+      - {src: "templates/homeassistant-mqtt.network", dest: "homeassistant-mqtt.network"}
+      - {src: "templates/homeassistant.container", dest: "homeassistant.container"}
+    podman_quadlet_services:
+      - homeassistant-mqtt.service
+      - homeassistant.service
+    podman_quadlet_force_restart: "{{ core_config.changed or specific_configs.changed or packages.changed or mqtt_config.changed or mosquitto_entrypoint.changed }}"
