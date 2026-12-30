@@ -16,8 +16,7 @@
   ansible.builtin.include_role:
     name: podman-quadlet
   vars:
+    podman_quadlet_main_service: "bitwarden"
     podman_quadlet_templates:
-      - {src: "templates/bitwarden.container", dest: "bitwarden.container"}
-      - {src: "templates/bitwarden-caddy.network", dest: "bitwarden-caddy.network"}
-    podman_quadlet_services:
-      - bitwarden.service
+      - "bitwarden.container"
+      - "bitwarden-caddy.network"

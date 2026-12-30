@@ -39,11 +39,12 @@
   ansible.builtin.include_role:
     name: podman-quadlet
   vars:
-    podman_quadlet_templates:
-      - {src: "templates/homepage-podman-api.container", dest: "homepage-podman-api.container"}
-      - {src: "templates/homepage-podman-api.network", dest: "homepage-podman-api.network"}
-      - {src: "templates/homepage.container", dest: "homepage.container"}
+    podman_quadlet_main_service: "homepage"
     podman_quadlet_services:
-      - homepage-podman-api.service
-      - homepage.service
+      - "homepage"
+      - "homepage-podman-api"
+    podman_quadlet_templates:
+      - "homepage-podman-api.container"
+      - "homepage-podman-api.network"
+      - "homepage.container"
     podman_quadlet_force_restart: "{{ config.changed }}"

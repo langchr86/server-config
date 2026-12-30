@@ -35,9 +35,8 @@
   ansible.builtin.include_role:
     name: podman-quadlet
   vars:
+    podman_quadlet_main_service: "jellyfin"
     podman_quadlet_templates:
-      - {src: "templates/jellyfin.container", dest: "jellyfin.container"}
-      - {src: "templates/jellyfin-caddy.network", dest: "jellyfin-caddy.network"}
-      - {src: "templates/jellyfin-homepage.network", dest: "jellyfin-homepage.network"}
-    podman_quadlet_services:
-      - jellyfin.service
+      - "jellyfin.container"
+      - "jellyfin-caddy.network"
+      - "jellyfin-homepage.network"

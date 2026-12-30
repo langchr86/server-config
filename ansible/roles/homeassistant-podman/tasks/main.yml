@@ -75,12 +75,13 @@
   ansible.builtin.include_role:
     name: podman-quadlet
   vars:
-    podman_quadlet_templates:
-      - {src: "templates/homeassistant-caddy.network", dest: "homeassistant-caddy.network"}
-      - {src: "templates/homeassistant-mqtt.container", dest: "homeassistant-mqtt.container"}
-      - {src: "templates/homeassistant-mqtt.network", dest: "homeassistant-mqtt.network"}
-      - {src: "templates/homeassistant.container", dest: "homeassistant.container"}
+    podman_quadlet_main_service: "homeassistant"
     podman_quadlet_services:
-      - homeassistant-mqtt.service
-      - homeassistant.service
+      - "homeassistant"
+      - "homeassistant-mqtt"
+    podman_quadlet_templates:
+      - "homeassistant-caddy.network"
+      - "homeassistant-mqtt.container"
+      - "homeassistant-mqtt.network"
+      - "homeassistant.container"
     podman_quadlet_force_restart: "{{ core_config.changed or specific_configs.changed or packages.changed or mqtt_config.changed or mosquitto_entrypoint.changed }}"

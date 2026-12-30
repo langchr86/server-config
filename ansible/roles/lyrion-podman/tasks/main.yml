@@ -17,7 +17,6 @@
   ansible.builtin.include_role:
     name: podman-quadlet
   vars:
+    podman_quadlet_main_service: "lyrion"
     podman_quadlet_templates:
-      - {src: "templates/lyrion.container", dest: "lyrion.container"}
-    podman_quadlet_services:
-      - lyrion.service
+      - "lyrion.container"

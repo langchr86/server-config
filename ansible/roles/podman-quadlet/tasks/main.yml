@@ -4,20 +4,20 @@
   ansible.builtin.assert:
     that:
       - podman_user is defined
+      - podman_quadlet_main_service is defined
+      - podman_quadlet_main_service | length > 0
       - podman_quadlet_templates | length > 0
       - podman_quadlet_services | length > 0
 
 - name: Template Quadlet files from the service role
   become: true
   ansible.builtin.template:
-    src: "{{ item.src }}"
-    dest: "{{ podman_user_home }}/.config/containers/systemd/{{ item.dest }}"
+    src: "templates/{{ item }}"
+    dest: "{{ podman_user_home }}/.config/containers/systemd/{{ item }}"
     owner: "{{ podman_user }}"
     group: "{{ podman_user_gid }}"
     mode: "0600"
   loop: "{{ podman_quadlet_templates }}"
-  loop_control:
-    label: "{{ item.dest }}"
   no_log: true
   register: podman_quadlet_template_result
 
@@ -25,7 +25,7 @@
   become: true
   become_user: "{{ podman_user }}"
   ansible.builtin.systemd_service:
-    name: "{{ item }}"
+    name: "{{ item }}.service"
     scope: user
     daemon_reload: "{{ podman_quadlet_template_result.changed }}"
     state: "{{ 'restarted' if podman_quadlet_template_result.changed else 'started' }}"
@@ -36,7 +36,7 @@
   become: true
   become_user: "{{ podman_user }}"
   ansible.builtin.systemd_service:
-    name: "{{ item }}"
+    name: "{{ item }}.service"
     scope: user
     state: restarted
   environment: "{{ podman_user_systemd_environment }}"
@@ -47,13 +47,12 @@
   ansible.builtin.include_role:
     name: systemd-timer
   vars:
-    sd_timer_name: "{{ item | regex_replace('\\.service$', '') }}_periodic_restart"
+    sd_timer_name: "{{ podman_quadlet_main_service }}_periodic_restart"
     sd_timer_command: >-
       /usr/bin/runuser -u {{ podman_user }} -- /usr/bin/env
       HOME={{ podman_user_systemd_environment.HOME }}
       XDG_RUNTIME_DIR={{ podman_user_systemd_environment.XDG_RUNTIME_DIR }}
       DBUS_SESSION_BUS_ADDRESS={{ podman_user_systemd_environment.DBUS_SESSION_BUS_ADDRESS }}
-      /usr/bin/systemctl --user try-restart {{ item }}
+      /usr/bin/systemctl --user try-restart {{ podman_quadlet_main_service }}.service
     sd_timer_OnCalendar: "Mon *-*-* 04:00:00"
-  loop: "{{ podman_quadlet_services }}"
   when: podman_quadlet_periodic_restart

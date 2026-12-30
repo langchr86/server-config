@@ -63,9 +63,8 @@
   ansible.builtin.include_role:
     name: podman-quadlet
   vars:
+    podman_quadlet_main_service: "caddy"
     podman_quadlet_templates:
-      - {src: "templates/caddy.container", dest: "caddy.container"}
-      - {src: "templates/homepage-caddy.network", dest: "homepage-caddy.network"}
-    podman_quadlet_services:
-      - caddy.service
+      - "caddy.container"
+      - "homepage-caddy.network"
     podman_quadlet_force_restart: "{{ config.changed }}"
