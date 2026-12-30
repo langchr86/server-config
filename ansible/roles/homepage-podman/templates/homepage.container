@@ -18,5 +18,5 @@ Volume={{ homepage_storage_folder }}:/share:ro
 Environment=HOMEPAGE_ALLOWED_HOSTS=dashboard.{{ domain }},dashboard.{{ domain2 }}
 
 Network=homepage-caddy.network
-Network=jellyfin-homepage.network
 Network=homepage-podman-api.network
+Network=jellyfin-homepage.network

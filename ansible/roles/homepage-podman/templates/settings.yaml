@@ -1,4 +1,5 @@
 ---
+
 title: "{{ hostname_main }}"
 theme: dark
 color: neutral

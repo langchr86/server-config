@@ -1,4 +1,5 @@
 ---
+
 - greeting:
     text_size: 4xl
     text: "{{ hostname_main }}"
