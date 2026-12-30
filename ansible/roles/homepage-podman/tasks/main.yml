@@ -3,7 +3,7 @@
 - name: Create Homepage service directory
   become: true
   ansible.builtin.file:
-    path: "{{ homepage_podman_service_folder }}"
+    path: "{{ homepage_service_folder }}"
     state: directory
     owner: "{{ podman_user }}"
     group: "{{ podman_user_gid }}"
@@ -23,7 +23,7 @@
   become: true
   ansible.builtin.template:
     src: "templates/{{ item }}"
-    dest: "{{ homepage_podman_service_folder }}/{{ item }}"
+    dest: "{{ homepage_service_folder }}/{{ item }}"
     owner: "{{ podman_user }}"
     group: "{{ podman_user_gid }}"
     mode: "0640"
