@@ -30,6 +30,14 @@
           url: http://adguard:3000/
           username: {{ '{{' }}HOMEPAGE_VAR_ADGUARD_USER{{ '}}' }}
           password: {{ '{{' }}HOMEPAGE_VAR_ADGUARD_PASSWORD{{ '}}' }}
+    - Caddy:
+        icon: caddy.svg
+        server: local-podman
+        container: caddy
+    - Home Assistant MQTT:
+        icon: mqtt.svg
+        server: local-podman
+        container: homeassistant-mqtt
 
 - Admin:
     - Bitwarden:
