@@ -44,6 +44,7 @@
       - "homepage"
       - "homepage-podman-api"
     podman_quadlet_templates:
+      - "homepage-caddy.network"
       - "homepage-podman-api.container"
       - "homepage-podman-api.network"
       - "homepage.container"

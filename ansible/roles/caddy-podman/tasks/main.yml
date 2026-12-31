@@ -30,7 +30,6 @@
     podman_quadlet_main_service: "caddy"
     podman_quadlet_templates:
       - "caddy.container"
-      - "homepage-caddy.network"
     podman_quadlet_forwarded_ports:
       - { outside: "80", inside: "{{ caddy_http_host_port }}" }
       - { outside: "443", inside: "{{ caddy_https_host_port }}" }
