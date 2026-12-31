@@ -11,10 +11,6 @@ After=homeassistant-mqtt.service
 ContainerName=homeassistant
 Image=ghcr.io/home-assistant/home-assistant:latest
 
-UserNS=keep-id
-User={{ podman_user_uid }}:{{ podman_user_gid }}
-
-Volume=/etc/localtime:/etc/localtime:ro
 Volume={{ homeassistant_service_folder }}:/config
 Volume={{ homeassistant_storage_folder }}:/share:ro
 

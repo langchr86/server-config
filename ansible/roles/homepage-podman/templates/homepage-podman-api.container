@@ -10,9 +10,6 @@ ContainerName=homepage-podman-api
 Image=ghcr.io/tecnativa/docker-socket-proxy:latest
 AutoUpdate=registry
 
-UserNS=keep-id
-User={{ podman_user_uid }}:{{ podman_user_gid }}
-
 Volume={{ podman_user_runtime_dir }}/podman/podman.sock:/var/run/docker.sock:ro
 Tmpfs=/run:rw,mode=1777
 

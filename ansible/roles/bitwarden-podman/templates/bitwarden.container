@@ -9,9 +9,6 @@ Description=Vaultwarden password manager
 ContainerName=bitwarden
 Image=ghcr.io/dani-garcia/vaultwarden:1.37.5
 
-UserNS=keep-id
-User={{ podman_user_uid }}:{{ podman_user_gid }}
-
 Volume={{ bitwarden_data_folder }}:/data
 
 Environment=DOMAIN=https://bitwarden.{{ domain }}

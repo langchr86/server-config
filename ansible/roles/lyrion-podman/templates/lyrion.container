@@ -9,12 +9,10 @@ Description=Lyrion Music Server
 ContainerName=lyrion
 Image=docker.io/lmscommunity/lyrionmusicserver:9.1.1
 
-Volume=/etc/localtime:/etc/localtime:ro
 Volume={{ lyrion_config_folder }}:/config:rw
 Volume={{ lyrion_playlist_folder }}:/playlist:rw
 Volume=/share/Audios:/music:ro
 
-UserNS=keep-id
 User=0:0
 WorkingDir=/
 

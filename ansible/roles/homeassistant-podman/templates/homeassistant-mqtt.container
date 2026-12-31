@@ -9,7 +9,6 @@ Description=HomeAssistant Mosquitto MQTT broker
 ContainerName=homeassistant-mqtt
 Image=docker.io/eclipse-mosquitto:2
 
-UserNS=keep-id
 User=0:0
 
 Volume={{ homeassistant_service_folder }}/mosquitto.conf:/etc/mosquitto/mosquitto.conf:ro

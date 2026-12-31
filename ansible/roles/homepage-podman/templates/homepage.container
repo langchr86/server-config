@@ -9,9 +9,6 @@ Description=Homepage dashboard
 ContainerName=homepage
 Image=ghcr.io/gethomepage/homepage:v2.8.0
 
-UserNS=keep-id
-User={{ podman_user_uid }}:{{ podman_user_gid }}
-
 Volume={{ homepage_service_folder }}:/app/config
 Volume={{ homepage_storage_folder }}:/share:ro
 

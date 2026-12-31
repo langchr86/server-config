@@ -9,9 +9,6 @@ Description=Caddy reverse proxy
 ContainerName=caddy
 Image=docker.io/caddy:2.11.9
 
-UserNS=keep-id
-User={{ podman_user_uid }}:{{ podman_user_gid }}
-
 Volume={{ caddy_config_folder }}:/config
 Volume={{ caddy_data_folder }}:/data
 Volume={{ caddy_service_folder }}/Caddyfile:/etc/caddy/Caddyfile:ro
